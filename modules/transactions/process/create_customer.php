@@ -25,8 +25,13 @@ $nik_pj      = $nik_pj_raw !== '' ? $nik_pj_raw : null;
 $no_telp     = trim((string)($_POST['no_telp'] ?? ''));
 $alamat_toko = trim((string)($_POST['alamat_toko'] ?? ''));
 
-if ($nama_pt === '' || $nama_pj === '' || $no_telp === '' || $alamat_toko === '') {
-    header("Location: {$halaman_pos}?error=" . urlencode("Nama PT, Penanggung Jawab, No. Telepon, dan Alamat Toko wajib diisi."));
+if ($nama_pt === '' || $nama_pj === '' || $alamat_toko === '') {
+    header("Location: {$halaman_pos}?error=" . urlencode("Nama PT, Penanggung Jawab, dan Alamat Toko wajib diisi."));
+    exit();
+}
+
+if ($no_telp !== '' && (!preg_match('/^[0-9]+$/', $no_telp) || strlen($no_telp) > 20)) {
+    header("Location: {$halaman_pos}?error=" . urlencode("Nomor telepon hanya boleh berisi angka (0-9) dan maksimal 20 digit."));
     exit();
 }
 

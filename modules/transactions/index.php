@@ -607,7 +607,7 @@ $palet = [
       <button type="button" class="btn btn-ghost btn-sm" onclick="tutupModalMitra()">&times;</button>
     </div>
 
-    <form action="<?= BASE_URL ?>modules/transactions/process/create_customer.php" method="POST">
+    <form id="form-tambah-mitra" action="<?= BASE_URL ?>modules/transactions/process/create_customer.php" method="POST">
       <div class="modal-body-pad">
         <div class="field">
           <label for="modal_nama_pt">Nama PT / Nama Usaha / Kafe *</label>
@@ -626,8 +626,8 @@ $palet = [
         </div>
 
         <div class="field">
-          <label for="modal_no_telp">No. Telepon / WhatsApp Toko *</label>
-          <input type="text" id="modal_no_telp" name="no_telp" class="input mono" placeholder="Contoh: 081234567890" maxlength="20" required>
+          <label for="modal_no_telp">No. Telepon / WhatsApp Toko (Opsional)</label>
+          <input type="text" inputmode="numeric" id="modal_no_telp" name="no_telp" class="input mono" placeholder="Opsional, hanya angka 0-9 (contoh: 081234567890)" maxlength="20">
         </div>
 
         <div class="field">
@@ -824,6 +824,27 @@ function tutupModalMitra() {
   if (modal) modal.classList.add('hidden');
 }
 
+(function () {
+  var formTambahMitra = document.getElementById('form-tambah-mitra');
+  if (!formTambahMitra) return;
+  formTambahMitra.addEventListener('submit', function (e) {
+    var noTelpInput = document.getElementById('modal_no_telp');
+    if (!noTelpInput) return;
+    var telpVal = noTelpInput.value.trim();
+    if (!/^[0-9]*$/.test(telpVal)) {
+      e.preventDefault();
+      if (typeof window.showAlertModal === 'function') {
+        window.showAlertModal(
+          'Nomor telepon hanya boleh berisi angka (0–9) tanpa huruf, spasi, atau tanda baca.',
+          { title: 'Validasi Data Mitra', tone: 'warn', focusEl: noTelpInput }
+        );
+      } else {
+        noTelpInput.focus();
+      }
+    }
+  });
+})();
+
 // ----------------------------------------------------------------
 // Pilih Mitra PT dari Dropdown
 // ----------------------------------------------------------------
@@ -853,11 +874,11 @@ function pilihMitra(idCustomer) {
   document.getElementById('disp-nama-pt').textContent     = namaPt;
   document.getElementById('disp-nama-pj').textContent     = pj;
   document.getElementById('disp-nik-pj').textContent      = nik || '-';
-  document.getElementById('disp-no-telp').textContent     = telp;
+  document.getElementById('disp-no-telp').textContent     = telp || '-';
   document.getElementById('disp-alamat-toko').textContent = alamat;
 
   hNama.value   = namaPt;
-  hKontak.value = telp;
+  hKontak.value = telp || '-';
 
   boxDetail.classList.remove('is-hidden');
   boxManual.classList.add('is-hidden');
