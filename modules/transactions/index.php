@@ -441,7 +441,16 @@ $palet = [
         </div>
       </div>
 
-      <!-- ---- Tabel Item Keranjang ---- -->
+      <!-- ---- Header & Tabel Item Keranjang ---- -->
+      <div class="cart-customer border-top-line">
+        <div class="cart-customer-header mt-2 mb-0">
+          <span class="label">Item Produk di Keranjang</span>
+          <button type="button" class="btn btn-danger-soft btn-sm" id="btn-clear-cart" onclick="kosongkanKeranjang()" title="Bersihkan seluruh item produk di keranjang" disabled>
+            <?= icon('trash', 13) ?> Clear Item
+          </button>
+        </div>
+      </div>
+
       <div class="table-wrap border-top-line pos-cart-table-wrap" id="pos-cart-table-wrap">
         <table class="table pos-cart-table">
           <colgroup>
@@ -637,6 +646,22 @@ $palet = [
   </div>
 </div>
 
+<?php
+$katalog_produk_map = [];
+foreach ($katalog_per_kat as $kat_grp) {
+    foreach ($kat_grp['produk'] as $prod_row) {
+        $pid = (string)$prod_row['id_product'];
+        $katalog_produk_map[$pid] = [
+            'id'    => $pid,
+            'nama'  => (string)$prod_row['nama_barang'],
+            'harga' => (int)$prod_row['harga_jual'],
+            'stok'  => max(0, (int)$prod_row['stok_aktual']),
+        ];
+    }
+}
+?>
+<script type="application/json" id="pos-catalog-data"><?= json_encode($katalog_produk_map, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+
 <script>
 /* ================================================================
    SI-DRIPP POS — Vanilla JS State Management Keranjang + Diskon 2 Mode
@@ -645,6 +670,140 @@ $palet = [
    ================================================================ */
 
 var keranjang = [];
+var POS_CART_STORAGE_KEY = 'sidripp_pos_cart_v1';
+
+function getKatalogProdukMap() {
+  var el = document.getElementById('pos-catalog-data');
+  if (!el) return {};
+  try {
+    var parsed = JSON.parse(el.textContent || '{}');
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function hapusKeranjangDariStorage() {
+  try {
+    window.localStorage.removeItem(POS_CART_STORAGE_KEY);
+  } catch (e) {}
+}
+
+function simpanKeranjangKeStorage() {
+  try {
+    if (!Array.isArray(keranjang) || keranjang.length === 0) {
+      window.localStorage.removeItem(POS_CART_STORAGE_KEY);
+      return;
+    }
+    var payload = [];
+    for (var i = 0; i < keranjang.length; i++) {
+      var item = keranjang[i];
+      if (!item || !item.id || !(item.qty > 0)) continue;
+      payload.push({
+        id: String(item.id),
+        nama: String(item.nama || ''),
+        harga: Number(item.harga) || 0,
+        qty: parseInt(item.qty, 10) || 1,
+        stok: Math.max(0, parseInt(item.stok != null ? item.stok : item.stokMaks, 10) || 0)
+      });
+    }
+    if (payload.length === 0) {
+      window.localStorage.removeItem(POS_CART_STORAGE_KEY);
+      return;
+    }
+    window.localStorage.setItem(POS_CART_STORAGE_KEY, JSON.stringify(payload));
+  } catch (e) {}
+}
+
+function muatKeranjangDariStorage() {
+  var katalogMap = getKatalogProdukMap();
+  var restored = [];
+  var seen = {};
+  var perluResinkron = false;
+
+  try {
+    var raw = window.localStorage.getItem(POS_CART_STORAGE_KEY);
+    if (!raw) {
+      keranjang = [];
+      return;
+    }
+    var saved = JSON.parse(raw);
+    if (!Array.isArray(saved)) {
+      hapusKeranjangDariStorage();
+      keranjang = [];
+      return;
+    }
+
+    for (var i = 0; i < saved.length; i++) {
+      var entry = saved[i];
+      if (!entry || entry.id == null) {
+        perluResinkron = true;
+        continue;
+      }
+      var idKey = String(entry.id);
+      if (seen[idKey]) {
+        perluResinkron = true;
+        continue;
+      }
+      var prod = katalogMap[idKey];
+      if (!prod || prod.stok <= 0) {
+        perluResinkron = true;
+        continue;
+      }
+      var qtySaved = parseInt(entry.qty, 10);
+      if (isNaN(qtySaved) || qtySaved <= 0) {
+        perluResinkron = true;
+        continue;
+      }
+      var qtyValid = qtySaved > prod.stok ? prod.stok : qtySaved;
+      if (qtyValid !== qtySaved || prod.harga !== Number(entry.harga) || prod.stok !== Number(entry.stok)) {
+        perluResinkron = true;
+      }
+      seen[idKey] = true;
+      restored.push({
+        id: prod.id,
+        nama: prod.nama,
+        harga: prod.harga,
+        qty: qtyValid,
+        stok: prod.stok,
+        stokMaks: prod.stok
+      });
+    }
+  } catch (e) {
+    keranjang = [];
+    return;
+  }
+
+  keranjang = restored;
+  if (perluResinkron || restored.length === 0) {
+    simpanKeranjangKeStorage();
+  }
+}
+
+function kosongkanKeranjang() {
+  if (keranjang.length === 0) {
+    hapusKeranjangDariStorage();
+    return;
+  }
+  if (typeof window.showConfirmModal === 'function') {
+    window.showConfirmModal('Kosongkan seluruh item di keranjang belanja saat ini?', {
+      title: 'Kosongkan Keranjang',
+      tone: 'danger',
+      danger: true,
+      okText: 'Ya, Kosongkan',
+      cancelText: 'Batal'
+    }).then(function(ok) {
+      if (!ok) return;
+      keranjang = [];
+      hapusKeranjangDariStorage();
+      renderKeranjang();
+    });
+  } else {
+    keranjang = [];
+    hapusKeranjangDariStorage();
+    renderKeranjang();
+  }
+}
 
 // ----------------------------------------------------------------
 // Utilitas Format Rupiah
@@ -744,6 +903,7 @@ function tambahKeKeranjang(id, nama, harga, stokMaks) {
   } else {
     keranjang.push({ id: id, nama: nama, harga: harga, qty: 1, stok: stok, stokMaks: stok });
   }
+  simpanKeranjangKeStorage();
   renderKeranjang();
 }
 
@@ -769,6 +929,7 @@ function cekBatasQty(inputEl, id) {
     inputEl.value = stokMaks;
     keranjang[idx].qty = stokMaks;
     showStockLimitWarn(keranjang[idx].nama, stokMaks);
+    simpanKeranjangKeStorage();
     renderKeranjang();
   }
 }
@@ -789,6 +950,7 @@ function setQtyManual(id, rawVal) {
   } else {
     keranjang[idx].qty = qtyBaru;
   }
+  simpanKeranjangKeStorage();
   renderKeranjang();
 }
 
@@ -808,6 +970,7 @@ function ubahQty(id, delta) {
   } else {
     keranjang[idx].qty = qtyBaru;
   }
+  simpanKeranjangKeStorage();
   renderKeranjang();
 }
 
@@ -920,9 +1083,14 @@ function renderKeranjang() {
   var tbody      = document.getElementById('cart-tbody');
   var hiddenWrap = document.getElementById('cart-hidden-inputs');
   var badge      = document.getElementById('cart-badge-count');
+  var btnClear   = document.getElementById('btn-clear-cart');
 
   tbody.innerHTML      = '';
   hiddenWrap.innerHTML = '';
+
+  if (btnClear) {
+    btnClear.disabled = keranjang.length === 0;
+  }
 
   if (keranjang.length === 0) {
     tbody.innerHTML = '<tr><td colspan="4" class="table-empty">Keranjang masih kosong. Klik tombol <strong>+ Tambah</strong> pada katalog.</td></tr>';
@@ -1353,8 +1521,17 @@ function validasiCheckout() {
 // Inisialisasi DOMContentLoaded
 // ----------------------------------------------------------------
 window.addEventListener('DOMContentLoaded', function() {
+  var urlParams   = new URLSearchParams(window.location.search);
+  var pesanStatus = urlParams.get('pesan');
+
+  if (pesanStatus === 'transaksi_sukses') {
+    keranjang = [];
+    hapusKeranjangDariStorage();
+  } else {
+    muatKeranjangDariStorage();
+  }
+
   // Auto-pilih mitra dari URL param (setelah daftar mitra baru berhasil)
-  var urlParams    = new URLSearchParams(window.location.search);
   var selectedCust = urlParams.get('selected_customer');
   if (selectedCust) {
     var sel = document.getElementById('select_customer');
