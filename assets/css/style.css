@@ -4512,3 +4512,45 @@ body.login-body {
     width: 100%;
   }
 }
+
+/* Toggle Show/Hide Password Halaman Login */
+.password-input-wrap {
+  position: relative;
+  width: 100%;
+}
+.password-input-wrap .input {
+  padding-right: 44px;
+}
+.btn-toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  border-radius: var(--radius-xs, 6px);
+  cursor: pointer;
+  transition: color .2s var(--ease, ease), background-color .2s var(--ease, ease);
+}
+.btn-toggle-password:hover {
+  color: var(--primary);
+  background-color: var(--primary-soft, rgba(217, 138, 54, 0.12));
+}
+.btn-toggle-password:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+[data-theme="dark"] .btn-toggle-password {
+  color: var(--muted);
+}
+[data-theme="dark"] .btn-toggle-password:hover {
+  color: var(--primary);
+  background-color: rgba(217, 138, 54, 0.16);
+}
