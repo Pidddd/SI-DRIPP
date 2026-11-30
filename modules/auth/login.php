@@ -80,7 +80,19 @@ if (isset($_SESSION['id_user'])) {
 
         <div class="field">
           <label for="password">Password</label>
-          <input type="password" id="password" name="password" class="input" placeholder="********" required>
+          <div class="password-input-wrap">
+            <input type="password" id="password" name="password" class="input" placeholder="********" required>
+            <button type="button" class="btn-toggle-password" id="btn-toggle-password" aria-label="Tampilkan kata sandi" aria-pressed="false">
+              <svg class="icon-eye-show" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg class="icon-eye-hide is-hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
           <div class="text-right mt-2">
             <a href="forgot_password.php" class="text-xs text-primary fw-semibold">Lupa Password?</a>
           </div>
@@ -97,6 +109,33 @@ if (isset($_SESSION['id_user'])) {
 
   </div>
 
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var btnToggle = document.getElementById('btn-toggle-password');
+      var passwordInput = document.getElementById('password');
+      if (!btnToggle || !passwordInput) return;
+
+      var eyeShow = btnToggle.querySelector('.icon-eye-show');
+      var eyeHide = btnToggle.querySelector('.icon-eye-hide');
+
+      btnToggle.addEventListener('click', function () {
+        var isPassword = passwordInput.getAttribute('type') === 'password';
+        if (isPassword) {
+          passwordInput.setAttribute('type', 'text');
+          btnToggle.setAttribute('aria-label', 'Sembunyikan kata sandi');
+          btnToggle.setAttribute('aria-pressed', 'true');
+          if (eyeShow) eyeShow.classList.add('is-hidden');
+          if (eyeHide) eyeHide.classList.remove('is-hidden');
+        } else {
+          passwordInput.setAttribute('type', 'password');
+          btnToggle.setAttribute('aria-label', 'Tampilkan kata sandi');
+          btnToggle.setAttribute('aria-pressed', 'false');
+          if (eyeShow) eyeShow.classList.remove('is-hidden');
+          if (eyeHide) eyeHide.classList.add('is-hidden');
+        }
+      });
+    });
+  </script>
 </body>
 
 </html>
