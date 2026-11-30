@@ -127,11 +127,16 @@ if ($id_trx !== '') {
             <span class="invoice-kv-k">Tanggal</span>
             <span class="invoice-kv-v">
               <strong><?= e($waktu_trx_fmt) ?></strong>
-              <?php if (!$is_lunas && !empty($header_trx['jatuh_tempo'])): ?>
-                &middot; <span class="text-danger">JT: <?= e(date('d M Y', strtotime($header_trx['jatuh_tempo']))) ?></span>
-              <?php endif; ?>
             </span>
           </div>
+          <?php if (!$is_lunas && !empty($header_trx['jatuh_tempo'])): ?>
+            <div class="invoice-kv-line">
+              <span class="invoice-kv-k">Jatuh Tempo</span>
+              <span class="invoice-kv-v">
+                <strong class="text-danger"><?= e(date('d M Y', strtotime($header_trx['jatuh_tempo']))) ?></strong>
+              </span>
+            </div>
+          <?php endif; ?>
           <div class="invoice-kv-line">
             <span class="invoice-kv-k">Customer</span>
             <span class="invoice-kv-v">
