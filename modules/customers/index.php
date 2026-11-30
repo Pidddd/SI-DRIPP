@@ -150,7 +150,8 @@ $jml_tampil = count($customers);
                 <strong><?= e($c['nama_pj']) ?></strong>
                 <span class="customer-meta-sub mono">NIK: <?= $nik_val !== '' ? e($nik_val) : '-' ?></span>
               </td>
-              <td class="mono"><?= e($c['no_telp']) ?></td>
+              <?php $telp_val = trim((string)($c['no_telp'] ?? '')); ?>
+              <td class="mono"><?= $telp_val !== '' ? e($telp_val) : '-' ?></td>
               <td>
                 <div class="customer-address-cell"><?= e($c['alamat_toko']) ?></div>
               </td>
@@ -257,15 +258,15 @@ $jml_tampil = count($customers);
         </div>
 
         <div class="field">
-          <label for="field_no_telp">No. Telepon / WhatsApp Toko *</label>
+          <label for="field_no_telp">No. Telepon / WhatsApp Toko (Opsional)</label>
           <input
             type="text"
+            inputmode="numeric"
             id="field_no_telp"
             name="no_telp"
             class="input mono"
             maxlength="20"
-            placeholder="Contoh: 081234567890"
-            required
+            placeholder="Opsional, hanya angka 0-9 (contoh: 081234567890)"
           >
         </div>
 
@@ -398,9 +399,10 @@ $jml_tampil = count($customers);
         showValidationAlert('Nama Penanggung Jawab (PJ) wajib diisi terlebih dahulu.', fNamaPj);
         return;
       }
-      if (fNoTelp.value.trim() === '') {
+      var telpVal = fNoTelp.value.trim();
+      if (!/^[0-9]*$/.test(telpVal)) {
         e.preventDefault();
-        showValidationAlert('Nomor telepon / WhatsApp mitra wajib diisi terlebih dahulu.', fNoTelp);
+        showValidationAlert('Nomor telepon hanya boleh berisi angka (0-9) tanpa huruf, spasi, atau tanda baca.', fNoTelp);
         return;
       }
       if (fAlamat.value.trim() === '') {

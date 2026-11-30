@@ -3653,7 +3653,7 @@ body.login-body {
 .confirm-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 9990;
+  z-index: 10050;
   display: flex;
   align-items: center;
   justify-content: center;
