@@ -267,7 +267,7 @@ require_once '../../layouts/header.php';
         </div>
       </a>
 
-      <a href="<?= BASE_URL ?>modules/opname/index.php" class="quick-tile">
+      <a href="<?= BASE_URL ?>modules/inventory/opname.php" class="quick-tile">
         <span class="qt-icon"><?= icon('clipboard', 19) ?></span>
         <div>
           <strong>Stock Opname</strong>
@@ -283,13 +283,28 @@ require_once '../../layouts/header.php';
         </div>
       </a>
 
-      <a href="<?= BASE_URL ?>modules/reports/index.php" class="quick-tile">
-        <span class="qt-icon"><?= icon('report', 19) ?></span>
-        <div>
-          <strong>Rekap Penjualan</strong>
-          <small>Laporan &amp; cetak PDF</small>
-        </div>
-      </a>
+      <?php
+      $dashboard_role = (isset($view_role) && !empty($view_role))
+          ? normalisasi_role($view_role)
+          : normalisasi_role($_SESSION['role'] ?? ($role ?? ''));
+      ?>
+      <?php if ($dashboard_role === 'super_admin'): ?>
+        <a href="<?= BASE_URL ?>modules/reports/index.php" class="quick-tile">
+          <span class="qt-icon"><?= icon('report', 19) ?></span>
+          <div>
+            <strong>Rekap Penjualan</strong>
+            <small>Laporan &amp; cetak PDF</small>
+          </div>
+        </a>
+      <?php else: ?>
+        <a href="<?= BASE_URL ?>modules/customers/index.php" class="quick-tile">
+          <span class="qt-icon"><?= icon('users', 19) ?></span>
+          <div>
+            <strong>Kelola Mitra</strong>
+            <small>Data mitra &amp; pelanggan</small>
+          </div>
+        </a>
+      <?php endif; ?>
     </div>
   </div>
 </div>
