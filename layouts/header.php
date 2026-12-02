@@ -162,7 +162,6 @@ $is_forbidden = !$is_superadmin && !empty($allowed) && !in_array($role, $allowed
 
         <div class="topbar-right">
           <span class="date-chip"><?= icon('clock', 16) ?><?= e(tgl_id()) ?></span>
-          <?= role_badge($view_role) ?>
           <button type="button" class="theme-toggle" id="btn-theme-toggle" title="Ganti Mode Terang / Gelap" aria-label="Ganti Mode Terang / Gelap">
             <span class="ico-sun"><?= icon('sun', 18) ?></span>
             <span class="ico-moon"><?= icon('moon', 18) ?></span>

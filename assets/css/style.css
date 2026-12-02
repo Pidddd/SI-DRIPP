@@ -2679,6 +2679,97 @@ body.login-body {
   word-break: break-word;
 }
 
+.invoice-action-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.invoice-ttd-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.invoice-ttd-toggle:hover {
+  border-color: var(--primary);
+}
+.invoice-toggle-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.invoice-toggle-slider {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  flex-shrink: 0;
+  transition: background 0.2s var(--ease);
+}
+.invoice-toggle-slider::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s var(--ease);
+}
+.invoice-toggle-input:checked + .invoice-toggle-slider {
+  background: var(--primary);
+}
+.invoice-toggle-input:checked + .invoice-toggle-slider::after {
+  transform: translateX(16px);
+}
+.invoice-toggle-input:focus-visible + .invoice-toggle-slider {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.invoice-toggle-label {
+  white-space: nowrap;
+}
+.invoice-btn-pdf {
+  border: 1px solid var(--line-strong);
+}
+.invoice-btn-pdf:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.invoice-a5-height-probe {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  width: 0;
+  height: 136mm;
+  visibility: hidden;
+  pointer-events: none;
+}
+.invoice-scale-stage {
+  width: 100%;
+}
+.invoice-scale-inner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
 /* Tabel 6 Kolom Padat (1 Baris Tipis per Produk) */
 .invoice-table-wrap {
   margin-bottom: 10px;
@@ -2693,10 +2784,10 @@ body.login-body {
   font-size: 11.5px;
 }
 .invoice-table .inv-col-no    { width: 4%; }
-.invoice-table .inv-col-sku   { width: 12%; }
-.invoice-table .inv-col-nama  { width: 42%; }
+.invoice-table .inv-col-sku   { width: 17%; }
+.invoice-table .inv-col-nama  { width: 38%; }
 .invoice-table .inv-col-harga { width: 15%; }
-.invoice-table .inv-col-qty   { width: 9%; }
+.invoice-table .inv-col-qty   { width: 8%; }
 .invoice-table .inv-col-total { width: 18%; }
 .invoice-table thead th {
   background: var(--table-head-bg);
@@ -2720,6 +2811,10 @@ body.login-body {
 }
 .invoice-table tbody tr:nth-child(even) {
   background: var(--table-even-bg);
+}
+.inv-cell-sku {
+  white-space: nowrap;
+  padding-right: 14px !important;
 }
 .inv-cell-name {
   font-weight: 600;
@@ -2848,12 +2943,295 @@ body.login-body {
   color: var(--ink);
 }
 .invoice-sign-space {
-  height: 75px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.invoice-stamp-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+.invoice-stamp-wrap.is-hidden,
+.invoice-stamp-img.is-hidden,
+.invoice-stamp-fallback.is-hidden {
+  display: none !important;
+}
+.invoice-stamp-img {
+  max-height: 64px;
+  max-width: 170px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+.invoice-stamp-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 136px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1.25px dashed var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 .invoice-sign-name {
   font-weight: 650;
   color: var(--muted);
   margin-top: auto;
+}
+
+/* Mode kanvas A5 putih padat untuk pengukuran auto-scale dan export html2pdf.js */
+.invoice-box.is-a5-export {
+  width: 200mm !important;
+  max-width: 200mm !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #FFFFFF !important;
+  color: #2B1B12 !important;
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+}
+.invoice-box.is-a5-export .invoice-scale-inner {
+  min-height: 130mm !important;
+}
+.invoice-box.is-a5-export .invoice-scale-inner.is-auto-scaled {
+  min-height: 0 !important;
+  transform: scale(var(--inv-scale, 1)) !important;
+  transform-origin: top left !important;
+  width: calc(100% / var(--inv-scale, 1)) !important;
+}
+.invoice-box.is-a5-export .invoice-scale-stage.is-auto-scaled-stage {
+  height: var(--inv-stage-h, auto) !important;
+  overflow: hidden !important;
+}
+.invoice-box.is-a5-export .invoice-top-band {
+  display: grid !important;
+  grid-template-columns: 1.08fr 1fr !important;
+  gap: 8px !important;
+  border-bottom: 1.5px solid #C8A682 !important;
+  padding-bottom: 4px !important;
+  margin-bottom: 5px !important;
+}
+.invoice-box.is-a5-export .invoice-brand-col {
+  gap: 7px !important;
+}
+.invoice-box.is-a5-export .invoice-logo {
+  max-height: 34px !important;
+  max-width: 78px !important;
+  border-radius: 4px !important;
+}
+.invoice-box.is-a5-export .invoice-brand-text h2 {
+  font-size: 10pt !important;
+  color: #3B2314 !important;
+  margin: 0 0 1px !important;
+}
+.invoice-box.is-a5-export .invoice-company-sub {
+  font-size: 6.8pt !important;
+  color: #9A5B25 !important;
+  margin-bottom: 1px !important;
+}
+.invoice-box.is-a5-export .invoice-company-contact {
+  font-size: 6.5pt !important;
+  color: #4A3222 !important;
+  line-height: 1.18 !important;
+}
+.invoice-box.is-a5-export .invoice-cust-col {
+  background: #FDF9F4 !important;
+  border: 1px solid #E5D4BE !important;
+  border-radius: 4px !important;
+  padding: 3px 6px !important;
+  gap: 2px !important;
+}
+.invoice-box.is-a5-export .invoice-cust-title-row {
+  padding-bottom: 3px !important;
+  border-bottom: 1px dashed #D6B792 !important;
+  gap: 3px 6px !important;
+}
+.invoice-box.is-a5-export .invoice-title {
+  font-size: 9pt !important;
+  color: #3B2314 !important;
+}
+.invoice-box.is-a5-export .invoice-no {
+  font-size: 8pt !important;
+  color: #9A5B25 !important;
+}
+.invoice-box.is-a5-export .invoice-badges .badge {
+  padding: 1px 5px !important;
+  font-size: 6.3pt !important;
+}
+.invoice-box.is-a5-export .invoice-cust-meta {
+  font-size: 7.2pt !important;
+  line-height: 1.2 !important;
+  gap: 1px !important;
+}
+.invoice-box.is-a5-export .invoice-kv-line {
+  grid-template-columns: 66px minmax(0, 1fr) !important;
+  gap: 5px !important;
+}
+.invoice-box.is-a5-export .invoice-kv-k {
+  font-size: 6.8pt !important;
+  color: #6B513E !important;
+}
+.invoice-box.is-a5-export .invoice-kv-v {
+  color: #2B1B12 !important;
+}
+.invoice-box.is-a5-export .invoice-table-wrap {
+  margin-bottom: 4px !important;
+  border: 1px solid #D8C2A8 !important;
+  border-radius: 3px !important;
+}
+.invoice-box.is-a5-export .invoice-table {
+  font-size: 8pt !important;
+  line-height: 1.15 !important;
+}
+.invoice-box.is-a5-export .invoice-table thead th {
+  background: #F5E9D9 !important;
+  color: #3B2314 !important;
+  padding: 2.5px 5px !important;
+  font-size: 7pt !important;
+  border-bottom: 1px solid #C8A682 !important;
+}
+.invoice-box.is-a5-export .invoice-table tbody td {
+  padding: 2px 5px !important;
+  font-size: 8pt !important;
+  line-height: 1.15 !important;
+  border-bottom: 1px solid #EADBCB !important;
+  color: #2B1B12 !important;
+}
+.invoice-box.is-a5-export .inv-cell-sku {
+  padding-right: 12px !important;
+  white-space: nowrap !important;
+}
+.invoice-box.is-a5-export .inv-cell-name {
+  color: #2B1B12 !important;
+}
+.invoice-box.is-a5-export .invoice-table tbody tr:nth-child(even) {
+  background: #FCF8F2 !important;
+}
+.invoice-box.is-a5-export .invoice-footer-block {
+  margin-top: auto !important;
+  padding-top: 4px !important;
+}
+.invoice-box.is-a5-export .invoice-bottom-grid {
+  gap: 8px !important;
+  margin-bottom: 4px !important;
+}
+.invoice-box.is-a5-export .invoice-info-pane {
+  gap: 3px !important;
+}
+.invoice-box.is-a5-export .invoice-terbilang {
+  background: #FDF9F4 !important;
+  border-left: 2.5px solid #9A5B25 !important;
+  padding: 2.5px 6px !important;
+  font-size: 7pt !important;
+  line-height: 1.18 !important;
+  color: #2B1B12 !important;
+}
+.invoice-box.is-a5-export .invoice-terbilang strong {
+  color: #3B2314 !important;
+}
+.invoice-box.is-a5-export .invoice-bank-box {
+  background: #FFFFFF !important;
+  border: 1px dashed #C8A682 !important;
+  padding: 2.5px 6px !important;
+  font-size: 6.8pt !important;
+  line-height: 1.18 !important;
+  color: #2B1B12 !important;
+}
+.invoice-box.is-a5-export .invoice-bank-title {
+  font-size: 6.8pt !important;
+  color: #3B2314 !important;
+}
+.invoice-box.is-a5-export .invoice-retur-note {
+  font-size: 6.5pt !important;
+  color: #6B513E !important;
+  line-height: 1.15 !important;
+}
+.invoice-box.is-a5-export .invoice-calc-pane {
+  background: #FDF9F4 !important;
+  border: 1px solid #E5D4BE !important;
+  padding: 3px 7px !important;
+  font-size: 7.5pt !important;
+  gap: 1.5px !important;
+}
+.invoice-box.is-a5-export .invoice-calc-row {
+  color: #4A3222 !important;
+}
+.invoice-box.is-a5-export .invoice-calc-row strong {
+  color: #2B1B12 !important;
+}
+.invoice-box.is-a5-export .invoice-calc-total {
+  padding-top: 2.5px !important;
+  margin-top: 1.5px !important;
+  border-top: 1px solid #C8A682 !important;
+  font-size: 8pt !important;
+  color: #3B2314 !important;
+}
+.invoice-box.is-a5-export .invoice-calc-total strong {
+  color: #9A5B25 !important;
+  font-size: 9pt !important;
+}
+.invoice-box.is-a5-export .invoice-signatures {
+  margin-top: 4px !important;
+  padding-top: 2px !important;
+  padding-bottom: 0 !important;
+  gap: 20px !important;
+}
+.invoice-box.is-a5-export .invoice-sign-box {
+  min-height: 78px !important;
+  font-size: 7.2pt !important;
+}
+.invoice-box.is-a5-export .invoice-sign-title {
+  color: #2B1B12 !important;
+}
+.invoice-box.is-a5-export .invoice-sign-space {
+  height: 50px !important;
+}
+.invoice-box.is-a5-export .invoice-stamp-img {
+  max-height: 48px !important;
+  max-width: 146px !important;
+}
+.invoice-box.is-a5-export .invoice-stamp-fallback {
+  border: 1px dashed #B89B7A !important;
+  background: #FDFBF7 !important;
+  color: #7A5C43 !important;
+  min-width: 118px !important;
+  min-height: 36px !important;
+  padding: 4px 10px !important;
+  font-size: 6.8pt !important;
+}
+.invoice-box.is-a5-export .invoice-sign-name {
+  color: #4A3222 !important;
+}
+.invoice-box.is-a5-export .badge.success {
+  background: #ECFDF5 !important;
+  color: #16A34A !important;
+  border: 1px solid #A7F3D0 !important;
+}
+.invoice-box.is-a5-export .badge.warn {
+  background: #FEF3C7 !important;
+  color: #D97706 !important;
+  border: 1px solid #FDE68A !important;
+}
+.invoice-box.is-a5-export .badge.info {
+  background: #FDF3E3 !important;
+  color: #B8651B !important;
+  border: 1px solid #F4E3CE !important;
 }
 @media (max-width: 780px) {
   .invoice-top-band,
@@ -3250,16 +3628,13 @@ body.login-body {
   transform: rotate(180deg);
 }
 
-/* ==========================================================================
-   PRINT STYLESHEET — A5 LANDSCAPE PRESISI (MKP STORE PHYSICAL INVOICE)
-   ========================================================================== */
+/* Print stylesheet A5 Landscape untuk invoice MKP Store */
 @page {
   size: A5 landscape;
-  margin: 6mm 8mm 12mm 8mm;
+  margin: 5mm;
 }
 
 @media print {
-  /* Hilangkan seluruh chrome dan kontrol UI interaktif */
   .sidebar,
   .sidebar-backdrop,
   .topbar,
@@ -3276,13 +3651,12 @@ body.login-body {
     display: none !important;
   }
 
-  /* Reset layout kanvas cetak penuh A5 Landscape */
   html,
   body {
     background: #FFFFFF !important;
     color: #2B1B12 !important;
-    font-size: 8.5pt !important;
-    line-height: 1.2 !important;
+    font-size: 8pt !important;
+    line-height: 1.18 !important;
     margin: 0 !important;
     padding: 0 !important;
     width: 100% !important;
@@ -3292,7 +3666,6 @@ body.login-body {
     print-color-adjust: exact !important;
   }
 
-  /* PAKSA MATIKAN DARK MODE SAAT PRINT SUPAYA HEMAT TINTA & BERSIH */
   [data-theme="dark"],
   [data-theme="dark"] body,
   [data-theme="dark"] .app,
@@ -3315,66 +3688,86 @@ body.login-body {
     overflow: visible !important;
   }
 
-  /* Kontainer Nota: Lebar penuh A5 Landscape, Flexbox kolom agar TTD rapi dan tidak mepet batas bawah */
   .invoice-box {
-    display: flex !important;
-    flex-direction: column !important;
-    min-height: 126mm !important;
+    display: block !important;
+    min-height: 0 !important;
     width: 100% !important;
     max-width: none !important;
     box-shadow: none !important;
     border: 0 !important;
     border-radius: 0 !important;
     margin: 0 !important;
-    padding: 0 0 3mm 0 !important;
+    padding: 0 !important;
     background: #FFFFFF !important;
     color: #2B1B12 !important;
   }
 
-  /* Kop & Header 2 Kolom Padat */
+  .invoice-scale-stage {
+    width: 100% !important;
+  }
+
+  .invoice-scale-stage.is-auto-scaled-stage {
+    height: var(--inv-stage-h, auto) !important;
+    overflow: hidden !important;
+  }
+
+  .invoice-scale-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 130mm !important;
+    width: 100% !important;
+  }
+
+  .invoice-scale-inner.is-auto-scaled {
+    min-height: 0 !important;
+    transform: scale(var(--inv-scale, 1)) !important;
+    transform-origin: top left !important;
+    width: calc(100% / var(--inv-scale, 1)) !important;
+  }
+
   .invoice-top-band {
     display: grid !important;
     grid-template-columns: 1.08fr 1fr !important;
     gap: 8px !important;
     border-bottom: 1.5px solid #C8A682 !important;
-    padding-bottom: 5px !important;
+    padding-bottom: 4px !important;
     margin-bottom: 5px !important;
   }
 
   .invoice-brand-col {
-    gap: 8px !important;
+    gap: 7px !important;
   }
 
   .invoice-logo {
-    max-height: 36px !important;
-    max-width: 84px !important;
+    max-height: 34px !important;
+    max-width: 78px !important;
     border-radius: 4px !important;
   }
 
   .invoice-brand-text h2 {
-    font-size: 10.5pt !important;
+    font-size: 10pt !important;
     color: #3B2314 !important;
     margin: 0 0 1px !important;
   }
 
   .invoice-company-sub {
-    font-size: 7pt !important;
+    font-size: 6.8pt !important;
     color: #9A5B25 !important;
     margin-bottom: 1px !important;
   }
 
   .invoice-company-contact {
-    font-size: 6.8pt !important;
+    font-size: 6.5pt !important;
     color: #4A3222 !important;
-    line-height: 1.2 !important;
+    line-height: 1.18 !important;
   }
 
   .invoice-cust-col {
     background: #FDF9F4 !important;
     border: 1px solid #E5D4BE !important;
     border-radius: 4px !important;
-    padding: 4px 7px !important;
-    gap: 3px !important;
+    padding: 3px 6px !important;
+    gap: 2px !important;
   }
 
   .invoice-cust-title-row {
@@ -3382,9 +3775,9 @@ body.login-body {
     align-items: center !important;
     justify-content: space-between !important;
     flex-wrap: wrap !important;
-    gap: 4px 8px !important;
+    gap: 3px 6px !important;
     width: 100% !important;
-    padding-bottom: 4px !important;
+    padding-bottom: 3px !important;
     border-bottom: 1px dashed #D6B792 !important;
   }
 
@@ -3397,12 +3790,12 @@ body.login-body {
   }
 
   .invoice-title {
-    font-size: 9.5pt !important;
+    font-size: 9pt !important;
     color: #3B2314 !important;
   }
 
   .invoice-no {
-    font-size: 8.5pt !important;
+    font-size: 8pt !important;
     color: #9A5B25 !important;
     word-break: break-word !important;
   }
@@ -3420,22 +3813,22 @@ body.login-body {
 
   .invoice-badges .badge {
     padding: 1px 5px !important;
-    font-size: 6.5pt !important;
+    font-size: 6.3pt !important;
   }
 
   .invoice-cust-meta {
-    font-size: 7.5pt !important;
-    line-height: 1.25 !important;
-    gap: 2px !important;
+    font-size: 7.2pt !important;
+    line-height: 1.2 !important;
+    gap: 1px !important;
   }
 
   .invoice-kv-line {
-    grid-template-columns: 70px minmax(0, 1fr) !important;
-    gap: 6px !important;
+    grid-template-columns: 66px minmax(0, 1fr) !important;
+    gap: 5px !important;
   }
 
   .invoice-kv-k {
-    font-size: 7pt !important;
+    font-size: 6.8pt !important;
     color: #6B513E !important;
     white-space: nowrap !important;
   }
@@ -3444,9 +3837,8 @@ body.login-body {
     color: #2B1B12 !important;
   }
 
-  /* Tabel Produk 6 Kolom — 1 Baris Tipis per Item (~18px, Muat 13-15 Item/Halaman) */
   .invoice-table-wrap {
-    margin-bottom: 5px !important;
+    margin-bottom: 4px !important;
     border: 1px solid #D8C2A8 !important;
     border-radius: 3px !important;
   }
@@ -3454,8 +3846,8 @@ body.login-body {
   .invoice-table {
     width: 100% !important;
     table-layout: fixed !important;
-    font-size: 9pt !important;
-    line-height: 1.2 !important;
+    font-size: 8pt !important;
+    line-height: 1.15 !important;
   }
 
   .invoice-table thead {
@@ -3465,17 +3857,22 @@ body.login-body {
   .invoice-table thead th {
     background: #F5E9D9 !important;
     color: #3B2314 !important;
-    padding: 3px 6px !important;
-    font-size: 7.5pt !important;
+    padding: 2.5px 5px !important;
+    font-size: 7pt !important;
     border-bottom: 1px solid #C8A682 !important;
   }
 
   .invoice-table tbody td {
-    padding: 3px 6px !important;
-    font-size: 8.5pt !important;
-    line-height: 1.2 !important;
+    padding: 2px 5px !important;
+    font-size: 8pt !important;
+    line-height: 1.15 !important;
     border-bottom: 1px solid #EADBCB !important;
     color: #2B1B12 !important;
+  }
+
+  .inv-cell-sku {
+    white-space: nowrap !important;
+    padding-right: 12px !important;
   }
 
   .inv-cell-name {
@@ -3492,11 +3889,10 @@ body.login-body {
     page-break-inside: avoid !important;
   }
 
-  /* Blok Footer (Terbilang, Rekening, Total & Tanda Tangan) — Menempel di Paling Bawah & Anti-Potong */
   .invoice-footer-block {
     margin-top: auto !important;
-    padding-top: 6px !important;
-    font-size: 8.5pt !important;
+    padding-top: 4px !important;
+    font-size: 8pt !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
@@ -3523,9 +3919,9 @@ body.login-body {
   .invoice-terbilang {
     background: #FDF9F4 !important;
     border-left: 2.5px solid #9A5B25 !important;
-    padding: 3px 6px !important;
-    font-size: 7.5pt !important;
-    line-height: 1.2 !important;
+    padding: 2.5px 6px !important;
+    font-size: 7pt !important;
+    line-height: 1.18 !important;
     color: #2B1B12 !important;
   }
 
@@ -3536,19 +3932,19 @@ body.login-body {
   .invoice-bank-box {
     background: #FFFFFF !important;
     border: 1px dashed #C8A682 !important;
-    padding: 3px 6px !important;
-    font-size: 7.2pt !important;
-    line-height: 1.2 !important;
+    padding: 2.5px 6px !important;
+    font-size: 6.8pt !important;
+    line-height: 1.18 !important;
     color: #2B1B12 !important;
   }
 
   .invoice-bank-title {
-    font-size: 7.2pt !important;
+    font-size: 6.8pt !important;
     color: #3B2314 !important;
   }
 
   .invoice-retur-note {
-    font-size: 6.8pt !important;
+    font-size: 6.5pt !important;
     color: #6B513E !important;
     line-height: 1.15 !important;
   }
@@ -3556,9 +3952,9 @@ body.login-body {
   .invoice-calc-pane {
     background: #FDF9F4 !important;
     border: 1px solid #E5D4BE !important;
-    padding: 4px 8px !important;
-    font-size: 8pt !important;
-    gap: 2px !important;
+    padding: 3px 7px !important;
+    font-size: 7.5pt !important;
+    gap: 1.5px !important;
   }
 
   .invoice-calc-row {
@@ -3570,31 +3966,30 @@ body.login-body {
   }
 
   .invoice-calc-total {
-    padding-top: 3px !important;
-    margin-top: 2px !important;
+    padding-top: 2.5px !important;
+    margin-top: 1.5px !important;
     border-top: 1px solid #C8A682 !important;
-    font-size: 8.5pt !important;
+    font-size: 8pt !important;
     color: #3B2314 !important;
   }
 
   .invoice-calc-total strong {
     color: #9A5B25 !important;
-    font-size: 9.5pt !important;
+    font-size: 9pt !important;
   }
 
-  /* Tanda Tangan & Stempel Basah */
   .invoice-signatures {
-    margin-top: 8px !important;
-    padding-top: 4px !important;
-    padding-bottom: 4px !important;
-    gap: 24px !important;
+    margin-top: 4px !important;
+    padding-top: 2px !important;
+    padding-bottom: 0 !important;
+    gap: 20px !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
 
   .invoice-sign-box {
-    min-height: 108px !important;
-    font-size: 7.5pt !important;
+    min-height: 78px !important;
+    font-size: 7.2pt !important;
   }
 
   .invoice-sign-title {
@@ -3602,14 +3997,31 @@ body.login-body {
   }
 
   .invoice-sign-space {
-    height: 75px !important;
+    height: 50px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .invoice-stamp-img {
+    max-height: 48px !important;
+    max-width: 146px !important;
+  }
+
+  .invoice-stamp-fallback {
+    border: 1px dashed #B89B7A !important;
+    background: #FDFBF7 !important;
+    color: #7A5C43 !important;
+    min-width: 118px !important;
+    min-height: 36px !important;
+    padding: 4px 10px !important;
+    font-size: 6.8pt !important;
   }
 
   .invoice-sign-name {
     color: #4A3222 !important;
   }
 
-  /* Badges color exact print */
   .badge.success {
     background: #ECFDF5 !important;
     color: #16A34A !important;
