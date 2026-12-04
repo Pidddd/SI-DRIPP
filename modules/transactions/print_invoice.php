@@ -111,7 +111,7 @@ if ($id_trx !== '') {
             <img src="<?= BASE_URL ?>assets/img/Logo.jpeg" alt="Logo MKP Store" class="invoice-logo">
             <div class="invoice-brand-text">
               <h2>CV. MITRA KEMBAR PRADIPTA</h2>
-              <div class="invoice-company-sub">MKP STORE MALANG &middot; Distributor Sirup HORECA DRIPP, Multibev &amp; Ramoe</div>
+              <div class="invoice-company-sub">MKP STORE MALANG &middot; Distributor Sirup HORECA DRIPP</div>
               <div class="invoice-company-contact">Jl. Moch Juki No. 40 Malang &middot; Telp: 081237569188 / 08999452617</div>
               <div class="invoice-company-contact">Email: cvmitrakembarpradipta@gmail.com &middot; Kasir: <strong><?= e($header_trx['nama_kasir'] ?? 'Admin Kasir') ?></strong></div>
             </div>

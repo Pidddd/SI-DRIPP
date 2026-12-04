@@ -102,7 +102,7 @@ create table if not exists stock_opname (
 );
 
 -- [REQ 4: View Laporan Penjualan Multi-Table]
-create or replace view v_laporan_penjualan as
+create or replace view v_laporan_penjualan as 
 select
     t.waktu_transaksi,
     t.id_transaksi,
