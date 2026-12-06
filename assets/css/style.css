@@ -2956,6 +2956,7 @@ body.login-body {
   width: 100%;
   height: 100%;
 }
+.invoice-badges .badge.is-hidden,
 .invoice-stamp-wrap.is-hidden,
 .invoice-stamp-img.is-hidden,
 .invoice-stamp-fallback.is-hidden {

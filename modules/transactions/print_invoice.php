@@ -67,6 +67,11 @@ if ($id_trx !== '') {
         <span class="invoice-toggle-slider" aria-hidden="true"></span>
         <span class="invoice-toggle-label">Tampilkan TTD &amp; Stempel Digital</span>
       </label>
+      <label class="invoice-ttd-toggle" for="toggle-status-bayar">
+        <input type="checkbox" id="toggle-status-bayar" class="invoice-toggle-input" checked>
+        <span class="invoice-toggle-slider" aria-hidden="true"></span>
+        <span class="invoice-toggle-label">Tampilkan Status Lunas</span>
+      </label>
       <button type="button" class="btn btn-ghost invoice-btn-pdf" id="btn-export-pdf">
         <?= icon('download', 18) ?> <span id="btn-export-pdf-label">Export PDF (A5)</span>
       </button>
@@ -124,7 +129,7 @@ if ($id_trx !== '') {
                 <span class="invoice-no mono">#<?= e($header_trx['id_transaksi']) ?></span>
               </div>
               <div class="invoice-badges">
-                <span class="badge <?= $is_lunas ? 'success' : 'warn' ?>">
+                <span class="badge <?= $is_lunas ? 'success' : 'warn' ?>" id="invoice-payment-badge">
                   <i class="dot"></i><?= $is_lunas ? 'LUNAS' : 'PIUTANG TOP' ?>
                 </span>
                 <span class="badge info">
@@ -274,13 +279,16 @@ if ($id_trx !== '') {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script>
     (function () {
-      var STORAGE_KEY = 'sidripp_invoice_ttd';
+      var STORAGE_KEY_TTD = 'sidripp_invoice_ttd';
+      var STORAGE_KEY_STATUS = 'sidripp_invoice_status_bayar';
       var MIN_SCALE = 0.72;
 
       var sheet = document.getElementById('invoice-sheet');
       var stage = document.getElementById('invoice-scale-stage');
       var inner = document.getElementById('invoice-scale-inner');
       var toggleTtd = document.getElementById('toggle-ttd-digital');
+      var toggleStatus = document.getElementById('toggle-status-bayar');
+      var paymentBadge = document.getElementById('invoice-payment-badge');
       var stampWrap = document.getElementById('invoice-stamp-wrap');
       var stampImg = document.getElementById('invoice-stamp-img');
       var stampFallback = document.getElementById('invoice-stamp-fallback');
@@ -292,17 +300,21 @@ if ($id_trx !== '') {
         return;
       }
 
-      function readStoredTtd() {
+      function readStoredBool(key, defaultValue) {
         try {
-          return window.localStorage.getItem(STORAGE_KEY) === '1';
+          var value = window.localStorage.getItem(key);
+          if (value === null) {
+            return defaultValue;
+          }
+          return value === '1';
         } catch (err) {
-          return false;
+          return defaultValue;
         }
       }
 
-      function saveStoredTtd(isActive) {
+      function saveStoredBool(key, isActive) {
         try {
-          window.localStorage.setItem(STORAGE_KEY, isActive ? '1' : '0');
+          window.localStorage.setItem(key, isActive ? '1' : '0');
         } catch (err) {
           // Abaikan jika browser membatasi akses localStorage
         }
@@ -311,6 +323,12 @@ if ($id_trx !== '') {
       function syncTtdVisibility(isActive) {
         if (stampWrap) {
           stampWrap.classList.toggle('is-hidden', !isActive);
+        }
+      }
+
+      function syncStatusBadgeVisibility(isActive) {
+        if (paymentBadge) {
+          paymentBadge.classList.toggle('is-hidden', !isActive);
         }
       }
 
@@ -351,14 +369,26 @@ if ($id_trx !== '') {
       }
 
       if (toggleTtd) {
-        var initialTtd = readStoredTtd();
+        var initialTtd = readStoredBool(STORAGE_KEY_TTD, false);
         toggleTtd.checked = initialTtd;
         syncTtdVisibility(initialTtd);
 
         toggleTtd.addEventListener('change', function () {
           var active = Boolean(toggleTtd.checked);
-          saveStoredTtd(active);
+          saveStoredBool(STORAGE_KEY_TTD, active);
           syncTtdVisibility(active);
+        });
+      }
+
+      if (toggleStatus) {
+        var initialStatus = readStoredBool(STORAGE_KEY_STATUS, true);
+        toggleStatus.checked = initialStatus;
+        syncStatusBadgeVisibility(initialStatus);
+
+        toggleStatus.addEventListener('change', function () {
+          var active = Boolean(toggleStatus.checked);
+          saveStoredBool(STORAGE_KEY_STATUS, active);
+          syncStatusBadgeVisibility(active);
         });
       }
 
