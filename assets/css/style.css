@@ -4996,3 +4996,468 @@ body.login-body {
   color: var(--primary);
   background-color: rgba(217, 138, 54, 0.16);
 }
+
+/* Penyesuaian Responsif Tablet (<= 1024px) & Mobile (<= 640px) — Desktop > 1024px tetap utuh */
+@media (max-width: 1024px) {
+  .content {
+    padding-bottom: 108px;
+  }
+
+  /* 1. KPI Cards Ringkas (Tablet & Mobile) */
+  .bento > .card.stat {
+    grid-column: span 6;
+    padding: 14px 16px;
+    gap: 8px;
+  }
+  [data-theme="dark"] .stat,
+  .dark .stat {
+    padding: 14px 16px;
+  }
+  .stat-top {
+    gap: 8px;
+  }
+  .stat-label {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .stat-icon,
+  [data-theme="dark"] .stat-icon,
+  .dark .stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .stat-icon svg,
+  .stat-icon .ico {
+    width: 18px;
+    height: 18px;
+  }
+  .stat-value,
+  [data-theme="dark"] .stat-value,
+  .dark .stat-value {
+    font-size: 1.55rem;
+    line-height: 1.1;
+  }
+  .stat.finance .stat-value {
+    font-size: 1.65rem;
+  }
+  .stat-value small {
+    font-size: 12px;
+  }
+  .stat-foot {
+    font-size: 11.5px;
+    gap: 6px;
+    flex-wrap: wrap;
+    line-height: 1.3;
+  }
+
+  /* 2. Rampingkan 11 Tabel Data (Minim Scroll Horizontal) */
+  .table-wrap,
+  .batch-table-wrap,
+  .report-subtable-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table:not(.pos-cart-table) th,
+  .table-batch th,
+  .table-nested-products th,
+  .report-subtable th {
+    padding: 8px 8px;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .table:not(.pos-cart-table) td,
+  .table-batch td,
+  .table-nested-products td,
+  .report-subtable td {
+    padding: 7px 8px;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    white-space: normal;
+    word-break: break-word;
+  }
+  .table:not(.pos-cart-table) td.mono,
+  .table-batch td.mono,
+  .table-nested-products td.mono,
+  .report-subtable td.mono {
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+  .col-no {
+    width: 34px;
+    min-width: 30px;
+  }
+  .col-nama-prod {
+    min-width: 132px;
+  }
+  .col-stok-total {
+    min-width: 92px;
+  }
+  .col-status,
+  .col-status-prod {
+    width: auto;
+    min-width: 94px;
+  }
+  .col-tempo {
+    width: auto;
+    min-width: 96px;
+  }
+  .col-batch-action {
+    width: auto;
+    min-width: 102px;
+  }
+  .col-aksi-wide {
+    min-width: 168px;
+  }
+  .customer-address-cell {
+    max-width: 175px;
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+  .table:not(.pos-cart-table) .badge,
+  .table-batch .badge,
+  .table-nested-products .badge,
+  .report-subtable .badge {
+    padding: 2px 7px;
+    font-size: 0.69rem;
+    gap: 4px;
+  }
+  .table:not(.pos-cart-table) .badge .dot,
+  .table-batch .badge .dot,
+  .table-nested-products .badge .dot,
+  .report-subtable .badge .dot {
+    width: 5px;
+    height: 5px;
+  }
+  .table:not(.pos-cart-table) .btn-sm,
+  .table:not(.pos-cart-table) .btn-wa,
+  .table:not(.pos-cart-table) .btn-accordion,
+  .table:not(.pos-cart-table) .btn-accordion-sub,
+  .table-batch .btn-sm,
+  .table-nested-products .btn-sm,
+  .table-nested-products .btn-accordion-sub,
+  .report-subtable .btn-sm {
+    height: 26px;
+    padding: 0 9px;
+    font-size: 0.72rem;
+    gap: 4px;
+  }
+  .table:not(.pos-cart-table) .btn-icon,
+  .table-batch .btn-icon,
+  .table-nested-products .btn-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .table:not(.pos-cart-table) .row-actions,
+  .table-batch .row-actions,
+  .table-nested-products .row-actions {
+    gap: 5px;
+  }
+  .table:not(.pos-cart-table) .cell-user,
+  .table-batch .cell-user,
+  .table-nested-products .cell-user {
+    gap: 8px;
+  }
+  .table:not(.pos-cart-table) .cell-user strong,
+  .table-batch .cell-user strong,
+  .table-nested-products .cell-user strong {
+    font-size: 0.78rem;
+  }
+  .table:not(.pos-cart-table) .cell-user span,
+  .table-batch .cell-user span,
+  .table-nested-products .cell-user span {
+    font-size: 0.68rem;
+    padding: 1px 5px;
+  }
+  .table:not(.pos-cart-table) .thumb,
+  .table-batch .thumb,
+  .table-nested-products .thumb {
+    width: 32px;
+    height: 38px;
+    border-radius: 7px;
+  }
+  .table:not(.pos-cart-table) .thumb .bottle,
+  .table-batch .thumb .bottle,
+  .table-nested-products .thumb .bottle {
+    height: 32px;
+  }
+  .batch-detail-box {
+    padding: 10px 10px 12px;
+  }
+  .nested-batch-box {
+    padding: 10px 10px 12px;
+    border-left-width: 3px;
+  }
+  .report-detail-cell {
+    padding: 10px 10px 12px 14px;
+  }
+
+  /* 3. Kartu & Gambar Produk Kasir / POS Lebih Ringkas (Tablet) */
+  .pos-bestseller-wrap {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .pos-bestseller-items .product-card {
+    flex: 0 0 168px;
+    width: 168px;
+  }
+  .pos-bestseller-items .product-photo {
+    height: 104px;
+  }
+  .pos-bestseller-items .product-photo .bottle {
+    height: 76px;
+    margin-top: 8px;
+  }
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+    gap: 10px;
+  }
+  .product-photo {
+    height: 112px;
+  }
+  .product-photo .bottle {
+    height: 82px;
+    margin-top: 10px;
+  }
+  .product-body,
+  .pos-bestseller-items .product-body {
+    padding: 10px 11px 11px;
+    gap: 3px;
+  }
+  .product-body h3,
+  .pos-bestseller-items .product-body h3 {
+    font-size: 12.5px;
+    line-height: 1.25;
+  }
+  .product-body .meta {
+    font-size: 11px;
+  }
+  .product-foot,
+  .pos-bestseller-items .product-foot {
+    padding-top: 8px;
+    gap: 6px;
+  }
+  .price,
+  .pos-bestseller-items .price {
+    font-size: 13px;
+  }
+  .pos-cat-acc-header {
+    padding: 10px 12px;
+    font-size: 12.5px;
+  }
+  .pos-cat-acc-body {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding: 12px 12px 116px;
+  }
+  .bento {
+    gap: 10px;
+  }
+  .hero-banner {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+  .hero-content h2 {
+    font-size: 18px;
+  }
+  .hero-content p {
+    font-size: 12.5px;
+  }
+
+  /* 1. KPI Cards 2 Kolom Padat di Mobile (< 640px) */
+  .bento > .card.stat {
+    grid-column: span 6;
+    padding: 11px 12px;
+    gap: 6px;
+  }
+  [data-theme="dark"] .stat,
+  .dark .stat {
+    padding: 11px 12px;
+  }
+  .stat-label {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  .stat-icon,
+  [data-theme="dark"] .stat-icon,
+  .dark .stat-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+  .stat-icon svg,
+  .stat-icon .ico {
+    width: 15px;
+    height: 15px;
+  }
+  .stat-value,
+  [data-theme="dark"] .stat-value,
+  .dark .stat-value {
+    font-size: 1.3rem;
+  }
+  .stat.finance .stat-value {
+    font-size: 1.35rem;
+  }
+  .stat-value small {
+    font-size: 10.5px;
+    margin-left: 2px;
+  }
+  .stat-foot {
+    font-size: 10.5px;
+    gap: 4px;
+  }
+  .stat-foot .badge {
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+
+  /* 2. Tabel Ekstra Ringkas di Mobile (< 640px) */
+  .table-tools {
+    padding: 12px;
+    gap: 8px;
+  }
+  .table:not(.pos-cart-table) th,
+  .table-batch th,
+  .table-nested-products th,
+  .report-subtable th {
+    padding: 7px 6px;
+    font-size: 0.69rem;
+  }
+  .table:not(.pos-cart-table) td,
+  .table-batch td,
+  .table-nested-products td,
+  .report-subtable td {
+    padding: 6px 6px;
+    font-size: 0.75rem;
+  }
+  .table:not(.pos-cart-table) .badge,
+  .table-batch .badge,
+  .table-nested-products .badge,
+  .report-subtable .badge {
+    padding: 2px 6px;
+    font-size: 0.66rem;
+  }
+  .table:not(.pos-cart-table) .btn-sm,
+  .table:not(.pos-cart-table) .btn-wa,
+  .table:not(.pos-cart-table) .btn-accordion,
+  .table:not(.pos-cart-table) .btn-accordion-sub,
+  .table-batch .btn-sm,
+  .table-nested-products .btn-sm,
+  .table-nested-products .btn-accordion-sub,
+  .report-subtable .btn-sm {
+    height: 25px;
+    padding: 0 8px;
+    font-size: 0.7rem;
+  }
+
+  /* 3. POS Grid 2 Kolom Padat & Gambar Produk Ringkas di Mobile (< 640px) */
+  .pos-toolbar {
+    padding: 8px;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .pos-bestseller-wrap {
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .pos-bestseller-items {
+    gap: 8px;
+    padding-bottom: 6px;
+  }
+  .pos-bestseller-items .product-card {
+    flex: 0 0 144px;
+    width: 144px;
+  }
+  .pos-bestseller-items .product-photo {
+    height: 72px;
+  }
+  .pos-bestseller-items .product-photo .bottle {
+    height: 56px;
+    margin-top: 5px;
+  }
+  .pos-cat-acc-body {
+    padding: 8px;
+  }
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .product-card {
+    border-radius: 12px;
+  }
+  .product-photo {
+    height: 76px;
+  }
+  .product-photo::after {
+    height: 36px;
+  }
+  .product-photo .bottle {
+    height: 60px;
+    margin-top: 6px;
+  }
+  .product-photo .badge {
+    top: 5px;
+    right: 5px;
+    padding: 2px 5px;
+    font-size: 9px;
+    gap: 3px;
+  }
+  .product-photo .cat-tag {
+    top: 5px;
+    left: 5px;
+    padding: 2px 5px;
+    font-size: 9px;
+    max-width: 55%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .product-body,
+  .pos-bestseller-items .product-body {
+    padding: 8px 9px 9px;
+    gap: 2px;
+  }
+  .product-body h3,
+  .pos-bestseller-items .product-body h3 {
+    font-size: 11.5px;
+    line-height: 1.25;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .product-body .meta {
+    font-size: 10px;
+  }
+  .product-foot,
+  .pos-bestseller-items .product-foot {
+    padding-top: 6px;
+    gap: 5px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .price,
+  .pos-bestseller-items .price {
+    font-size: 12px;
+    line-height: 1.15;
+  }
+  .price small {
+    display: inline;
+    font-size: 9.5px;
+    margin-left: 2px;
+  }
+  .product-foot .btn-sm {
+    height: 26px;
+    padding: 0 8px;
+    font-size: 10.5px;
+    gap: 3px;
+    width: 100%;
+    justify-content: center;
+  }
+}
