@@ -346,7 +346,7 @@ $palet = [
   </div><!-- /.pos-catalog-pane -->
 
   <!-- ========== PANEL KANAN: KERANJANG & CHECKOUT (.pos-cart-pane) ========== -->
-  <aside class="card flush cart pos-cart-pane" aria-label="Keranjang Belanja Kasir">
+  <aside class="card flush cart pos-cart-pane" id="cart-section" aria-label="Keranjang Belanja Kasir">
     <form
       action="<?= BASE_URL ?>modules/transactions/process/checkout.php"
       method="POST"
@@ -376,7 +376,10 @@ $palet = [
           <h2>Keranjang Belanja</h2>
           <div class="order-no">Kasir Aktif: <strong><?= e($me['nama']) ?></strong></div>
         </div>
-        <span class="badge info" id="cart-badge-count">0 Item (0 Unit)</span>
+        <div class="cart-head-actions">
+          <span class="badge info" id="cart-badge-count">0 Item (0 Unit)</span>
+          <button type="button" class="btn-cart-close" id="btn-close-cart-modal" onclick="tutupModalKeranjang()" aria-label="Tutup keranjang belanja" title="Tutup keranjang">&times;</button>
+        </div>
       </div>
 
       <!-- ---- Pemilihan Mitra PT (Revisi Poin 6) ---- -->
@@ -595,6 +598,18 @@ $palet = [
   </aside><!-- /.pos-cart-pane -->
 
 </section>
+
+<!-- Backdrop & Floating Cart Bar Khusus Tablet/Mobile (<= 1024px) -->
+<div class="pos-cart-backdrop" id="pos-cart-backdrop" onclick="tutupModalKeranjang()" aria-hidden="true"></div>
+<div class="pos-floating-cart" id="pos-floating-cart" role="region" aria-label="Ringkasan Keranjang Belanja">
+  <div class="pos-floating-cart-info">
+    <span class="pos-floating-cart-eyebrow">Keranjang Kasir</span>
+    <div class="pos-floating-cart-summary mono" id="floating-cart-summary">0 Item (0 Unit) &bull; Rp 0</div>
+  </div>
+  <button type="button" class="btn btn-primary pos-floating-cart-btn" id="btn-open-cart-modal" onclick="bukaModalKeranjang()">
+    <?= icon('cart', 16) ?> <span>Lihat Keranjang</span>
+  </button>
+</div>
 
 <!-- ==================== POP-UP MODAL TAMBAH MITRA PT BARU ==================== -->
 <div id="modal-tambah-mitra" class="modal-backdrop hidden" aria-modal="true" role="dialog">
@@ -1116,6 +1131,7 @@ function renderKeranjang() {
   if (keranjang.length === 0) {
     tbody.innerHTML = '<tr><td colspan="4" class="table-empty">Keranjang masih kosong. Klik tombol <strong>+ Tambah</strong> pada katalog.</td></tr>';
     badge.textContent = '0 Item (0 Unit)';
+    syncFloatingCartSummary(0, 0, 0);
     document.getElementById('label-subtotal').textContent   = 'Rp 0';
     document.getElementById('label-diskon').textContent     = '- Rp 0';
     document.getElementById('label-ongkir').textContent     = '+ Rp 0';
@@ -1217,6 +1233,7 @@ function renderKeranjang() {
   var grandTotal = Math.max(0, subtotal - diskon + ongkir);
 
   badge.textContent = keranjang.length + ' Item (' + totalUnit + ' Unit)';
+  syncFloatingCartSummary(keranjang.length, totalUnit, grandTotal);
   document.getElementById('label-subtotal').textContent   = formatRupiah(subtotal);
   document.getElementById('label-diskon').textContent     = '- ' + formatRupiah(diskon);
   document.getElementById('label-ongkir').textContent     = '+ ' + formatRupiah(ongkir);
@@ -1518,6 +1535,33 @@ function togglePosKat(katId, headerEl) {
   }
 }
 
+function syncFloatingCartSummary(itemCount, totalUnit, grandTotal) {
+  var summaryEl = document.getElementById('floating-cart-summary');
+  if (!summaryEl) return;
+  summaryEl.textContent = itemCount + ' Item (' + totalUnit + ' Unit) \u2022 ' + formatRupiah(grandTotal || 0);
+}
+
+function bukaModalKeranjang() {
+  var cartSection = document.getElementById('cart-section');
+  var backdrop    = document.getElementById('pos-cart-backdrop');
+  if (!cartSection || !backdrop) return;
+  cartSection.classList.add('is-cart-modal-open');
+  backdrop.classList.add('is-open');
+  backdrop.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('pos-modal-open');
+}
+
+function tutupModalKeranjang() {
+  var cartSection = document.getElementById('cart-section');
+  var backdrop    = document.getElementById('pos-cart-backdrop');
+  if (cartSection) cartSection.classList.remove('is-cart-modal-open');
+  if (backdrop) {
+    backdrop.classList.remove('is-open');
+    backdrop.setAttribute('aria-hidden', 'true');
+  }
+  document.body.classList.remove('pos-modal-open');
+}
+
 // ----------------------------------------------------------------
 // Validasi sebelum submit
 // ----------------------------------------------------------------
@@ -1542,6 +1586,33 @@ function validasiCheckout() {
 // Inisialisasi DOMContentLoaded
 // ----------------------------------------------------------------
 window.addEventListener('DOMContentLoaded', function() {
+  if (document.getElementById('role-switcher')) {
+    document.body.classList.add('pos-has-role-switcher');
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Escape') return;
+    var cartSection = document.getElementById('cart-section');
+    if (!cartSection || !cartSection.classList.contains('is-cart-modal-open')) return;
+    var modalMitra = document.getElementById('modal-tambah-mitra');
+    var modalConfirm = document.getElementById('sidripp-confirm-backdrop');
+    if (modalMitra && !modalMitra.classList.contains('hidden')) return;
+    if (modalConfirm && modalConfirm.classList.contains('is-open')) return;
+    tutupModalKeranjang();
+  });
+
+  if (window.matchMedia) {
+    var mqDesktop = window.matchMedia('(min-width: 1025px)');
+    var onBreakpointChange = function(e) {
+      if (e.matches) tutupModalKeranjang();
+    };
+    if (mqDesktop.addEventListener) {
+      mqDesktop.addEventListener('change', onBreakpointChange);
+    } else if (mqDesktop.addListener) {
+      mqDesktop.addListener(onBreakpointChange);
+    }
+  }
+
   var urlParams   = new URLSearchParams(window.location.search);
   var pesanStatus = urlParams.get('pesan');
 
