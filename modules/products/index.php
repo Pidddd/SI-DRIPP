@@ -168,7 +168,7 @@ require_once '../../layouts/header.php';
                                                     $p_no = 1; 
                                                     foreach ($prods_in_cat as $prod): 
                                                         $stok_val   = (int)$prod['stok_aktual'];
-                                                        $stok_badge = $stok_val > 10 ? 'success' : ($stok_val > 0 ? 'warn' : 'danger');
+                                                        $stok_badge = $stok_val >= 12 ? 'success' : ($stok_val > 0 ? 'warn' : 'danger');
                                                         $kat_lower  = strtolower((string)$cat['nama_category']);
                                                         $tipe_svg   = (strpos($kat_lower, 'powder') !== false) ? 'powder'
                                                                     : ((strpos($kat_lower, 'pulp') !== false) ? 'pulp' : 'syrup');

@@ -116,8 +116,8 @@ $today_ts = strtotime(date('Y-m-d'));
 <!-- Bar Aksi Atas -->
 <div class="page-actions rise">
   <div>
-    <span class="badge info"><i class="dot"></i>Standar Karton MKP: 1 Karton = 12 Botol</span>
-    <span class="badge danger ml-1"><i class="dot"></i>Batas Stok Kritis: &lt; 24 Botol</span>
+    <span class="badge info"><i class="dot"></i>Standar Karton MKP: 1 Karton = 6 Botol</span>
+    <span class="badge danger ml-1"><i class="dot"></i>Batas Stok Kritis: &lt; 12 Botol</span>
   </div>
   <div class="grow"></div>
   <a href="<?= BASE_URL ?>modules/inventory/stock_in.php" class="btn btn-primary">
@@ -156,8 +156,8 @@ $today_ts = strtotime(date('Y-m-d'));
             <?php $no_cat = 1; foreach ($categories as $cid => $cat):
                 $cat_stok   = (int)$cat['total_stok'];
                 $cat_varian = (int)$cat['total_varian'];
-                $cat_karton = floor($cat_stok / 12);
-                $cat_kritis = $cat_stok < ($cat_varian * 12) || $cat_stok < 24;
+                $cat_karton = floor($cat_stok / 6);
+                $cat_kritis = $cat_stok < ($cat_varian * 6) || $cat_stok < 12;
             ?>
               <!-- BARIS LEVEL 1: KATEGORI PRODUK -->
               <tr id="tr-cat-<?= $cid ?>">
@@ -218,8 +218,8 @@ $today_ts = strtotime(date('Y-m-d'));
                             <?php $no_p = 1; foreach ($cat['products'] as $prod):
                                 $p_id          = $prod['id_product'];
                                 $stok_p        = (int)$prod['stok_aktual'];
-                                $karton_p      = floor($stok_p / 12);
-                                $kritis_p      = $stok_p < 24;
+                                $karton_p      = floor($stok_p / 6);
+                                $kritis_p      = $stok_p < 12;
                                 $prod_batches  = $batches_by_product[$p_id] ?? [];
                                 $count_b       = count($prod_batches);
                             ?>

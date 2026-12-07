@@ -8,7 +8,7 @@
  *   - Best Seller 7 produk terlaris 30 hari terakhir (.pos-bestseller-wrap)
  *   - Accordion katalog per kategori (.pos-cat-acc), produk A-Z
  *   - Filter kategori + pencarian (.pos-toolbar) → sembunyikan bestseller saat aktif
- *   - Diskon 2 Mode: Auto (2% jika >= 24 unit campur) & Manual (.pos-discount-switch)
+ *   - Diskon 2 Mode: Auto (2% jika >= 12 unit campur / 2 karton @ 6 botol) & Manual (.pos-discount-switch)
  *   - Ongkir checkbox + nominal (.pos-ongkir-box)
  *   - Sumber Transaksi: Umum / Shopee (.pos-source-switch) — TERPISAH dari status_pembayaran
  *   - .pos-catalog-pane (kiri) & .pos-cart-pane (kanan) scroll independen
@@ -232,7 +232,7 @@ $palet = [
         <?php foreach ($bestseller as $bi => $bs):
             $stok_bs   = (int)$bs['stok_aktual'];
             $habis_bs  = $stok_bs <= 0;
-            $kritis_bs = $stok_bs > 0 && $stok_bs < 24;
+            $kritis_bs = $stok_bs > 0 && $stok_bs < 12;
             $w = $palet[$bi % count($palet)];
         ?>
           <article class="product-card col-nama-prod<?= $habis_bs ? ' out' : '' ?>"
@@ -294,7 +294,7 @@ $palet = [
                 <?php foreach ($kat['produk'] as $idx => $p):
                     $stok   = (int)$p['stok_aktual'];
                     $habis  = $stok <= 0;
-                    $kritis = $stok > 0 && $stok < 24;
+                    $kritis = $stok > 0 && $stok < 12;
                     $w = $palet[$idx % count($palet)];
                 ?>
                   <article
@@ -513,7 +513,7 @@ $palet = [
           <!-- Mode Auto: Info box -->
           <div class="moq-hint" id="disc-auto-info">
             <?= icon('alert', 14) ?>
-            <span id="disc-auto-text">Diskon <strong>2%</strong> otomatis aktif jika keranjang &ge; <strong>24 botol</strong> (campur produk).</span>
+            <span id="disc-auto-text">Diskon <strong>2%</strong> otomatis aktif jika keranjang &ge; <strong>12 botol</strong> (2 karton @ 6 botol/karton, campur produk).</span>
           </div>
 
           <!-- Mode Manual: Input box -->
@@ -1072,7 +1072,7 @@ function formatInputRibuan(el) {
 function hitungDiskon(subtotal, totalUnit) {
   var mode = document.getElementById('diskon_mode').value;
   if (mode === 'auto') {
-    return totalUnit >= 24 ? Math.round(subtotal * 0.02) : 0;
+    return totalUnit >= 12 ? Math.round(subtotal * 0.02) : 0;
   }
   var el = document.getElementById('input_diskon_manual');
   var val = parseRibuan(el ? el.value : '0');
@@ -1141,7 +1141,7 @@ function renderKeranjang() {
     var textEl = document.getElementById('disc-auto-text');
     if (hintEl && textEl) {
       hintEl.classList.remove('ok');
-      textEl.innerHTML = 'Diskon <strong>2%</strong> otomatis aktif jika keranjang &ge; <strong>24 botol</strong> (campur produk).';
+      textEl.innerHTML = 'Diskon <strong>2%</strong> otomatis aktif jika keranjang &ge; <strong>12 botol</strong> (2 karton @ 6 botol/karton, campur produk).';
     }
 
     document.getElementById('hidden_diskon').value       = 0;
@@ -1199,13 +1199,16 @@ function renderKeranjang() {
   var hintEl = document.getElementById('disc-auto-info');
   var textEl = document.getElementById('disc-auto-text');
   if (hintEl && textEl && document.getElementById('diskon_mode').value === 'auto') {
-    if (totalUnit >= 24) {
+    if (totalUnit >= 12) {
       hintEl.classList.add('ok');
-      textEl.innerHTML = '<strong>Selamat!</strong> Diskon 2% aktif &mdash; Hemat ' + formatRupiah(diskon) + ' (' + totalUnit + ' botol)';
+      var jmlKarton = Math.floor(totalUnit / 6);
+      var sisaBtl   = totalUnit % 6;
+      var infoKarton = jmlKarton + ' karton' + (sisaBtl > 0 ? ' + ' + sisaBtl + ' btl' : '');
+      textEl.innerHTML = '<strong>Selamat!</strong> Diskon 2% aktif &mdash; Hemat ' + formatRupiah(diskon) + ' (' + totalUnit + ' botol / ' + infoKarton + ')';
     } else {
       hintEl.classList.remove('ok');
-      var sisa = 24 - totalUnit;
-      textEl.innerHTML = 'Tambah <strong>' + sisa + ' botol</strong> lagi untuk dapat diskon otomatis <strong>2%</strong> (' + totalUnit + '/24 botol).';
+      var sisa = 12 - totalUnit;
+      textEl.innerHTML = 'Tambah <strong>' + sisa + ' botol</strong> lagi untuk dapat diskon otomatis <strong>2%</strong> (' + totalUnit + '/12 botol &middot; min. 2 karton @ 6 botol/karton).';
     }
   }
 
@@ -1218,7 +1221,7 @@ function renderKeranjang() {
   if (descEl) {
     var mode = document.getElementById('diskon_mode').value;
     descEl.textContent = mode === 'auto'
-      ? 'Diskon Otomatis (2%)' + (totalUnit >= 24 ? ' ✓' : '')
+      ? 'Diskon Otomatis (2%)' + (totalUnit >= 12 ? ' ✓' : '')
       : 'Diskon Manual';
   }
 

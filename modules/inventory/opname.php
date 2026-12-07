@@ -127,7 +127,7 @@ $res_history = pg_query($conn, $q_history);
             <?php $no_cat = 1; foreach ($categories as $cid => $cat):
                 $cat_varian = $cat['total_varian'];
                 $cat_stok   = $cat['total_stok'];
-                $kritis_cat = $cat_stok < 24;
+                $kritis_cat = $cat_stok < 12;
             ?>
               <!-- BARIS LEVEL 1: KATEGORI PRODUK -->
               <tr>
@@ -143,7 +143,7 @@ $res_history = pg_query($conn, $q_history);
                   <strong class="<?= $kritis_cat ? 'text-danger' : '' ?>">
                     <?= $cat_stok ?> Botol
                   </strong>
-                  <div class="muted text-xs">(<?= floor($cat_stok / 12) >= 1 ? floor($cat_stok / 12) . ' Karton' : '< 1 Karton' ?>)</div>
+                  <div class="muted text-xs">(<?= floor($cat_stok / 6) >= 1 ? floor($cat_stok / 6) . ' Karton' : '< 1 Karton' ?>)</div>
                 </td>
                 <td class="text-center">
                   <?php if ($cat_varian > 0): ?>
@@ -187,7 +187,7 @@ $res_history = pg_query($conn, $q_history);
                           <?php $no_p = 1; foreach ($cat['products'] as $prod):
                               $p_id     = $prod['id_product'];
                               $stok_sys = (int)$prod['stok_aktual'];
-                              $kritis_p = $stok_sys < 24;
+                              $kritis_p = $stok_sys < 12;
                           ?>
                             <tr>
                               <td class="mono muted"><?= $no_p++ ?></td>

@@ -7,7 +7,7 @@
  * Fitur:
  *   - Kontrol Transaksi ACID (BEGIN / COMMIT / ROLLBACK)
  *   - Validasi Whitelist sumber_transaksi ('Umum' atau 'Shopee')
- *   - Validasi Diskon 2 Mode ('auto' 2% jika total_qty >= 24, atau 'manual')
+ *   - Validasi Diskon 2 Mode ('auto' 2% jika total_qty >= 12 / 2 karton @ 6 botol, atau 'manual')
  *   - Penanganan Ongkir (Hanya masuk ke transactions, tidak ke transaction_details)
  *   - Validasi ulang subtotal & total_qty dari harga_jual tabel products
  *   - Validasi Subquery ketersediaan stok_aktual (PBL requirement)
@@ -115,8 +115,8 @@ try {
         $raw_diskon       = ($raw_diskon_clean !== '') ? (int)$raw_diskon_clean : 0;
         $diskon           = min($subtotal_kotor, max(0, $raw_diskon));
     } else {
-        // Mode Otomatis (Default): Jika total botol >= 24 (2 karton), diskon 2% resmi
-        if ($total_qty >= 24) {
+        // Mode Otomatis (Default): Jika total botol >= 12 (2 karton @ 6 botol), diskon 2% resmi
+        if ($total_qty >= 12) {
             $diskon = (int)round($subtotal_kotor * 0.02);
         } else {
             $diskon = 0;
