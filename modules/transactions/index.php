@@ -1538,6 +1538,20 @@ function togglePosKat(katId, headerEl) {
   }
 }
 
+var cartHomeParent = null;
+var cartHomePlaceholder = null;
+
+function ensureFloatingLayersInBody() {
+  var backdrop = document.getElementById('pos-cart-backdrop');
+  var floatingBar = document.getElementById('pos-floating-cart');
+  if (backdrop && backdrop.parentNode !== document.body) {
+    document.body.appendChild(backdrop);
+  }
+  if (floatingBar && floatingBar.parentNode !== document.body) {
+    document.body.appendChild(floatingBar);
+  }
+}
+
 function syncFloatingCartSummary(itemCount, totalUnit, grandTotal) {
   var summaryEl = document.getElementById('floating-cart-summary');
   if (!summaryEl) return;
@@ -1548,20 +1562,43 @@ function bukaModalKeranjang() {
   var cartSection = document.getElementById('cart-section');
   var backdrop    = document.getElementById('pos-cart-backdrop');
   if (!cartSection || !backdrop) return;
+
+  ensureFloatingLayersInBody();
+
+  if (!cartHomePlaceholder) {
+    cartHomeParent = cartSection.parentNode;
+    cartHomePlaceholder = document.createComment('pos-cart-placeholder');
+  }
+  if (cartSection.parentNode && cartSection.parentNode !== document.body) {
+    cartSection.parentNode.insertBefore(cartHomePlaceholder, cartSection);
+    document.body.appendChild(cartSection);
+  }
+
   cartSection.classList.add('is-cart-modal-open');
+  cartSection.scrollTop = 0;
   backdrop.classList.add('is-open');
   backdrop.setAttribute('aria-hidden', 'false');
+  document.documentElement.classList.add('pos-modal-open');
   document.body.classList.add('pos-modal-open');
 }
 
 function tutupModalKeranjang() {
   var cartSection = document.getElementById('cart-section');
   var backdrop    = document.getElementById('pos-cart-backdrop');
-  if (cartSection) cartSection.classList.remove('is-cart-modal-open');
+  if (cartSection) {
+    cartSection.classList.remove('is-cart-modal-open');
+    if (cartHomePlaceholder && cartHomePlaceholder.parentNode && cartSection.parentNode === document.body) {
+      cartHomePlaceholder.parentNode.insertBefore(cartSection, cartHomePlaceholder);
+      cartHomePlaceholder.parentNode.removeChild(cartHomePlaceholder);
+    } else if (cartHomeParent && cartSection.parentNode === document.body) {
+      cartHomeParent.appendChild(cartSection);
+    }
+  }
   if (backdrop) {
     backdrop.classList.remove('is-open');
     backdrop.setAttribute('aria-hidden', 'true');
   }
+  document.documentElement.classList.remove('pos-modal-open');
   document.body.classList.remove('pos-modal-open');
 }
 
@@ -1589,6 +1626,8 @@ function validasiCheckout() {
 // Inisialisasi DOMContentLoaded
 // ----------------------------------------------------------------
 window.addEventListener('DOMContentLoaded', function() {
+  ensureFloatingLayersInBody();
+
   if (document.getElementById('role-switcher')) {
     document.body.classList.add('pos-has-role-switcher');
   }
