@@ -687,7 +687,7 @@
      Data produk disuplai halaman via window.POS_PRODUCTS & POS_SEED
      ====================================================================== */
   if (window.POS_PRODUCTS) {
-    var MOQ = 24, DISC = 0.05;
+    var MOQ = 12, DISC = 0.02;
     var products = {};
     window.POS_PRODUCTS.forEach(function (p) { products[p.id] = p; });
     var cart = {};
@@ -711,7 +711,7 @@
       } else {
         elItems.innerHTML = ids.map(function (id) {
           var p = products[id], q = cart[id];
-          var hasGrosir = q >= 24;
+          var hasGrosir = q >= 12;
           return '<div class="cart-item" data-id="' + id + '">' +
             '<div class="thumb">' + p.thumb + '</div>' +
             '<div><h4>' + p.nama + '</h4><div class="unit">' + rupiah(p.jual) + ' · ' + p.satuan + '</div>' +
@@ -735,8 +735,8 @@
       if (!ids.length) { elHint.style.display = 'none'; }
       else {
         elHint.style.display = 'flex';
-        if (t.qty >= MOQ) { elHint.className = 'moq-hint ok'; elHint.querySelector('span').textContent = 'Diskon grosir 5% aktif (MOQ 2 Karton / 24 botol terpenuhi)'; }
-        else { elHint.className = 'moq-hint'; elHint.querySelector('span').textContent = 'Tambah ' + (MOQ - t.qty) + ' botol lagi untuk diskon grosir 5% (min. 2 karton)'; }
+        if (t.qty >= MOQ) { elHint.className = 'moq-hint ok'; elHint.querySelector('span').textContent = 'Diskon grosir 2% aktif (MOQ 2 Karton / 12 botol terpenuhi)'; }
+        else { elHint.className = 'moq-hint'; elHint.querySelector('span').textContent = 'Tambah ' + (MOQ - t.qty) + ' botol lagi untuk diskon grosir 2% (min. 2 karton @ 6 botol/karton)'; }
       }
     }
 

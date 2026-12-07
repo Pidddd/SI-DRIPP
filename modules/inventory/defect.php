@@ -147,8 +147,8 @@ $total_defect_rows = $res_defects ? pg_num_rows($res_defects) : 0;
             <?php $no_cat = 1; foreach ($categories as $cid => $cat):
                 $cat_stok   = (int)$cat['total_stok'];
                 $cat_varian = (int)$cat['total_varian'];
-                $cat_karton = floor($cat_stok / 12);
-                $cat_kritis = $cat_stok < ($cat_varian * 12) || $cat_stok < 24;
+                $cat_karton = floor($cat_stok / 6);
+                $cat_kritis = $cat_stok < ($cat_varian * 6) || $cat_stok < 12;
             ?>
               <!-- BARIS LEVEL 1: KATEGORI PRODUK -->
               <tr id="tr-cat-<?= $cid ?>">
@@ -209,8 +209,8 @@ $total_defect_rows = $res_defects ? pg_num_rows($res_defects) : 0;
                             <?php $no_p = 1; foreach ($cat['products'] as $prod):
                                 $p_id          = $prod['id_product'];
                                 $stok_p        = (int)$prod['stok_aktual'];
-                                $karton_p      = floor($stok_p / 12);
-                                $kritis_p      = $stok_p < 24;
+                                $karton_p      = floor($stok_p / 6);
+                                $kritis_p      = $stok_p < 12;
                                 $prod_batches  = $batches_by_product[$p_id] ?? [];
                                 $count_b       = count($prod_batches);
                             ?>

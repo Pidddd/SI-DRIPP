@@ -238,27 +238,27 @@ function mock_products()
 {
     return [
         // --- 1. DRIPP Syrup 760ml (Rp 111.000) ---
-        ['id' => 'DRP-CRM-760', 'nama' => 'DRIPP Caramel',            'brand' => 'DRIPP',    'flavor' => 'Caramel',      'cat' => 'DRIPP Syrup', 'satuan' => 'Botol 760ml', 'sub' => '760 ml', 'beli' => 88000,  'jual' => 111000, 'stok' => 36, 'min' => 24, 'c1' => '#F0B35A', 'c2' => '#B8651B', 'rak' => 'A-01', 'upd' => 'Hari ini, 08:30'],
-        ['id' => 'DRP-VNL-760', 'nama' => 'DRIPP Vanilla',            'brand' => 'DRIPP',    'flavor' => 'Vanilla',      'cat' => 'DRIPP Syrup', 'satuan' => 'Botol 760ml', 'sub' => '760 ml', 'beli' => 88000,  'jual' => 111000, 'stok' => 48, 'min' => 24, 'c1' => '#F9E8B6', 'c2' => '#D4A843', 'rak' => 'A-02', 'upd' => 'Hari ini, 08:30'],
-        ['id' => 'DRP-HZN-760', 'nama' => 'DRIPP Hazelnut',           'brand' => 'DRIPP',    'flavor' => 'Hazelnut',     'cat' => 'DRIPP Syrup', 'satuan' => 'Botol 760ml', 'sub' => '760 ml', 'beli' => 88000,  'jual' => 111000, 'stok' => 16, 'min' => 24, 'c1' => '#B98458', 'c2' => '#7A4B2A', 'rak' => 'A-03', 'upd' => 'Kemarin, 14:15'],
-        ['id' => 'DRP-APL-760', 'nama' => 'DRIPP Apel Malang',        'brand' => 'DRIPP',    'flavor' => 'Apel Malang',  'cat' => 'DRIPP Syrup', 'satuan' => 'Botol 760ml', 'sub' => '760 ml', 'beli' => 88000,  'jual' => 111000, 'stok' => 28, 'min' => 24, 'c1' => '#A4DE63', 'c2' => '#5B9B26', 'rak' => 'A-04', 'upd' => 'Hari ini, 09:10'],
-        ['id' => 'DRP-PDN-760', 'nama' => 'DRIPP Pandan',             'brand' => 'DRIPP',    'flavor' => 'Pandan',       'cat' => 'DRIPP Syrup', 'satuan' => 'Botol 760ml', 'sub' => '760 ml', 'beli' => 88000,  'jual' => 111000, 'stok' => 12, 'min' => 24, 'c1' => '#84D49D', 'c2' => '#278C48', 'rak' => 'A-05', 'upd' => 'Kemarin, 16:00'],
-        ['id' => 'DRP-LYC-760', 'nama' => 'DRIPP Lychee',             'brand' => 'DRIPP',    'flavor' => 'Lychee',       'cat' => 'DRIPP Syrup', 'satuan' => 'Botol 760ml', 'sub' => '760 ml', 'beli' => 88000,  'jual' => 111000, 'stok' => 30, 'min' => 24, 'c1' => '#FAD2DC', 'c2' => '#DC6F8C', 'rak' => 'A-06', 'upd' => 'Hari ini, 07:45'],
+        ['id' => 'DRP-CRM-760', 'nama' => 'DRIPP Caramel',            'brand' => 'DRIPP',    'flavor' => 'Caramel',      'cat' => 'DRIPP Syrup', 'satuan' => 'Botol 760ml', 'sub' => '760 ml', 'beli' => 88000,  'jual' => 111000, 'stok' => 36, 'min' => 12, 'c1' => '#F0B35A', 'c2' => '#B8651B', 'rak' => 'A-01', 'upd' => 'Hari ini, 08:30'],
+        ['id' => 'DRP-VNL-760', 'nama' => 'DRIPP Vanilla',            'brand' => 'DRIPP',    'flavor' => 'Vanilla',      'cat' => 'DRIPP Syrup', 'satuan' => 'Botol 760ml', 'sub' => '760 ml', 'beli' => 88000,  'jual' => 111000, 'stok' => 48, 'min' => 12, 'c1' => '#F9E8B6', 'c2' => '#D4A843', 'rak' => 'A-02', 'upd' => 'Hari ini, 08:30'],
+        ['id' => 'DRP-HZN-760', 'nama' => 'DRIPP Hazelnut',           'brand' => 'DRIPP',    'flavor' => 'Hazelnut',     'cat' => 'DRIPP Syrup', 'satuan' => 'Botol 760ml', 'sub' => '760 ml', 'beli' => 88000,  'jual' => 111000, 'stok' => 16, 'min' => 12, 'c1' => '#B98458', 'c2' => '#7A4B2A', 'rak' => 'A-03', 'upd' => 'Kemarin, 14:15'],
+        ['id' => 'DRP-APL-760', 'nama' => 'DRIPP Apel Malang',        'brand' => 'DRIPP',    'flavor' => 'Apel Malang',  'cat' => 'DRIPP Syrup', 'satuan' => 'Botol 760ml', 'sub' => '760 ml', 'beli' => 88000,  'jual' => 111000, 'stok' => 28, 'min' => 12, 'c1' => '#A4DE63', 'c2' => '#5B9B26', 'rak' => 'A-04', 'upd' => 'Hari ini, 09:10'],
+        ['id' => 'DRP-PDN-760', 'nama' => 'DRIPP Pandan',             'brand' => 'DRIPP',    'flavor' => 'Pandan',       'cat' => 'DRIPP Syrup', 'satuan' => 'Botol 760ml', 'sub' => '760 ml', 'beli' => 88000,  'jual' => 111000, 'stok' => 12, 'min' => 12, 'c1' => '#84D49D', 'c2' => '#278C48', 'rak' => 'A-05', 'upd' => 'Kemarin, 16:00'],
+        ['id' => 'DRP-LYC-760', 'nama' => 'DRIPP Lychee',             'brand' => 'DRIPP',    'flavor' => 'Lychee',       'cat' => 'DRIPP Syrup', 'satuan' => 'Botol 760ml', 'sub' => '760 ml', 'beli' => 88000,  'jual' => 111000, 'stok' => 30, 'min' => 12, 'c1' => '#FAD2DC', 'c2' => '#DC6F8C', 'rak' => 'A-06', 'upd' => 'Hari ini, 07:45'],
 
         // --- 2. DRIPP Fruit Pulp (Rp 166.500) ---
-        ['id' => 'DRP-PLP-BLU', 'nama' => 'DRIPP Fruit Pulp Blueberry', 'brand' => 'DRIPP',    'flavor' => 'Blueberry',    'cat' => 'Fruit Pulp',  'satuan' => 'Botol 760ml', 'sub' => 'Pulp 760ml', 'beli' => 132000, 'jual' => 166500, 'stok' => 18, 'min' => 20, 'c1' => '#A5B4FC', 'c2' => '#4338CA', 'rak' => 'B-01', 'upd' => '5 Okt, 11:20'],
-        ['id' => 'DRP-PLP-HNM', 'nama' => 'DRIPP Fruit Pulp Harum Manis', 'brand' => 'DRIPP',  'flavor' => 'Harum Manis',  'cat' => 'Fruit Pulp',  'satuan' => 'Botol 760ml', 'sub' => 'Pulp 760ml', 'beli' => 132000, 'jual' => 166500, 'stok' => 24, 'min' => 20, 'c1' => '#FDE047', 'c2' => '#D97706', 'rak' => 'B-02', 'upd' => 'Hari ini, 10:00'],
+        ['id' => 'DRP-PLP-BLU', 'nama' => 'DRIPP Fruit Pulp Blueberry', 'brand' => 'DRIPP',    'flavor' => 'Blueberry',    'cat' => 'Fruit Pulp',  'satuan' => 'Botol 760ml', 'sub' => 'Pulp 760ml', 'beli' => 132000, 'jual' => 166500, 'stok' => 18, 'min' => 12, 'c1' => '#A5B4FC', 'c2' => '#4338CA', 'rak' => 'B-01', 'upd' => '5 Okt, 11:20'],
+        ['id' => 'DRP-PLP-HNM', 'nama' => 'DRIPP Fruit Pulp Harum Manis', 'brand' => 'DRIPP',  'flavor' => 'Harum Manis',  'cat' => 'Fruit Pulp',  'satuan' => 'Botol 760ml', 'sub' => 'Pulp 760ml', 'beli' => 132000, 'jual' => 166500, 'stok' => 24, 'min' => 12, 'c1' => '#FDE047', 'c2' => '#D97706', 'rak' => 'B-02', 'upd' => 'Hari ini, 10:00'],
 
         // --- 3. Multibev Syrup 1L (Rp 78.800) ---
-        ['id' => 'MBV-BTS-1000', 'nama' => 'Multibev Syrup Butterscotch 1L', 'brand' => 'Multibev', 'flavor' => 'Butterscotch', 'cat' => 'Multibev 1L', 'satuan' => 'Botol 1 Liter', 'sub' => '1000 ml', 'beli' => 63000, 'jual' => 78800, 'stok' => 40, 'min' => 24, 'c1' => '#FDE68A', 'c2' => '#CA8A04', 'rak' => 'C-01', 'upd' => 'Hari ini, 08:00'],
-        ['id' => 'MBV-STR-1000', 'nama' => 'Multibev Syrup Strawberry 1L',   'brand' => 'Multibev', 'flavor' => 'Strawberry',   'cat' => 'Multibev 1L', 'satuan' => 'Botol 1 Liter', 'sub' => '1000 ml', 'beli' => 63000, 'jual' => 78800, 'stok' => 8,  'min' => 24, 'c1' => '#FCA5A5', 'c2' => '#DC2626', 'rak' => 'C-02', 'upd' => 'Kemarin, 17:30'],
+        ['id' => 'MBV-BTS-1000', 'nama' => 'Multibev Syrup Butterscotch 1L', 'brand' => 'Multibev', 'flavor' => 'Butterscotch', 'cat' => 'Multibev 1L', 'satuan' => 'Botol 1 Liter', 'sub' => '1000 ml', 'beli' => 63000, 'jual' => 78800, 'stok' => 40, 'min' => 12, 'c1' => '#FDE68A', 'c2' => '#CA8A04', 'rak' => 'C-01', 'upd' => 'Hari ini, 08:00'],
+        ['id' => 'MBV-STR-1000', 'nama' => 'Multibev Syrup Strawberry 1L',   'brand' => 'Multibev', 'flavor' => 'Strawberry',   'cat' => 'Multibev 1L', 'satuan' => 'Botol 1 Liter', 'sub' => '1000 ml', 'beli' => 63000, 'jual' => 78800, 'stok' => 8,  'min' => 12, 'c1' => '#FCA5A5', 'c2' => '#DC2626', 'rak' => 'C-02', 'upd' => 'Kemarin, 17:30'],
 
         // --- 4. DRIPP Powder 760g (Rp 156.000) ---
-        ['id' => 'DRP-PWD-RDV', 'nama' => 'DRIPP Powder Red Velvet 760g', 'brand' => 'DRIPP', 'flavor' => 'Red Velvet',  'cat' => 'Powder',      'satuan' => 'Pouch 760g',  'sub' => '760 gr', 'beli' => 125000, 'jual' => 156000, 'stok' => 22, 'min' => 20, 'c1' => '#F87171', 'c2' => '#991B1B', 'rak' => 'D-01', 'upd' => '6 Okt, 15:40'],
-        ['id' => 'DRP-PWD-CHO', 'nama' => 'DRIPP Powder Chocolate 760g',  'brand' => 'DRIPP', 'flavor' => 'Chocolate',   'cat' => 'Powder',      'satuan' => 'Pouch 760g',  'sub' => '760 gr', 'beli' => 125000, 'jual' => 156000, 'stok' => 35, 'min' => 20, 'c1' => '#B45309', 'c2' => '#451A03', 'rak' => 'D-02', 'upd' => 'Hari ini, 08:30'],
+        ['id' => 'DRP-PWD-RDV', 'nama' => 'DRIPP Powder Red Velvet 760g', 'brand' => 'DRIPP', 'flavor' => 'Red Velvet',  'cat' => 'Powder',      'satuan' => 'Pouch 760g',  'sub' => '760 gr', 'beli' => 125000, 'jual' => 156000, 'stok' => 22, 'min' => 12, 'c1' => '#F87171', 'c2' => '#991B1B', 'rak' => 'D-01', 'upd' => '6 Okt, 15:40'],
+        ['id' => 'DRP-PWD-CHO', 'nama' => 'DRIPP Powder Chocolate 760g',  'brand' => 'DRIPP', 'flavor' => 'Chocolate',   'cat' => 'Powder',      'satuan' => 'Pouch 760g',  'sub' => '760 gr', 'beli' => 125000, 'jual' => 156000, 'stok' => 35, 'min' => 12, 'c1' => '#B45309', 'c2' => '#451A03', 'rak' => 'D-02', 'upd' => 'Hari ini, 08:30'],
 
         // --- 5. Ramoe (Rp 12.500) ---
-        ['id' => 'RMO-CAN-330', 'nama' => 'Ramoe Original 330ml',          'brand' => 'Ramoe', 'flavor' => 'Ramoe',       'cat' => 'Ramoe',       'satuan' => 'Can 330ml',   'sub' => '330 ml', 'beli' => 9800,   'jual' => 12500,  'stok' => 72, 'min' => 24, 'c1' => '#FDE047', 'c2' => '#088395', 'rak' => 'E-01', 'upd' => 'Hari ini, 09:00'],
+        ['id' => 'RMO-CAN-330', 'nama' => 'Ramoe Original 330ml',          'brand' => 'Ramoe', 'flavor' => 'Ramoe',       'cat' => 'Ramoe',       'satuan' => 'Can 330ml',   'sub' => '330 ml', 'beli' => 9800,   'jual' => 12500,  'stok' => 72, 'min' => 12, 'c1' => '#FDE047', 'c2' => '#088395', 'rak' => 'E-01', 'upd' => 'Hari ini, 09:00'],
     ];
 }
 
@@ -266,7 +266,7 @@ function stok_status($p)
 {
     if ($p['stok'] <= 0)          return ['Habis', 'danger'];
     if ($p['stok'] < $p['min'])   return ['Menipis (< 2 Karton)', 'danger'];
-    if ($p['stok'] <= ($p['min'] + 6)) return ['Waspada', 'warn'];
+    if ($p['stok'] <= ($p['min'] + 3)) return ['Waspada', 'warn'];
     return ['Aman', 'success'];
 }
 

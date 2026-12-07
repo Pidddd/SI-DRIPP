@@ -4,7 +4,7 @@
  * File: modules/dashboard/index.php
  * Fungsi: Halaman tujuan setelah login. Menampilkan Hero Banner Artisan HORECA,
  *         ringkasan statistik (Total Produk, Total Kategori, Total Transaksi),
- *         widget peringatan stok kritis gudang (< 24 Botol),
+ *         widget peringatan stok kritis gudang (< 12 Botol),
  *         navigasi cepat operasional, dan katalog unggulan dari PostgreSQL.
  */
 
@@ -39,11 +39,11 @@ $res_highlight = pg_query($conn, "SELECT p.id_product, p.nama_barang, p.harga_ju
                                   ORDER BY p.stok_aktual ASC, p.nama_barang ASC 
                                   LIMIT 5");
 
-// WBS 3.1.2: Query daftar produk dengan stok kritis (< 24 Botol / < 2 Karton)
+// WBS 3.1.2: Query daftar produk dengan stok kritis (< 12 Botol / < 2 Karton)
 $query_kritis = "SELECT p.id_product, p.nama_barang, p.stok_aktual, c.nama_category 
                  FROM products p 
                  LEFT JOIN category c ON p.categoryid_category = c.id_category 
-                 WHERE p.stok_aktual < 24 
+                 WHERE p.stok_aktual < 12 
                  ORDER BY p.stok_aktual ASC, p.nama_barang ASC";
 $res_kritis = pg_query($conn, $query_kritis);
 
@@ -119,12 +119,12 @@ require_once '../../layouts/header.php';
     </div>
   <?php endforeach; ?>
 
-  <!-- 3. Tabel Widget Peringatan Stok Kritis Gudang (< 24 Botol / < 2 Karton) -->
+  <!-- 3. Tabel Widget Peringatan Stok Kritis Gudang (< 12 Botol / < 2 Karton) -->
   <div class="card flush span-12 rise">
     <div class="card-head pad pb-4">
       <div>
-        <h2>Peringatan Stok Kritis Gudang (&lt; 24 Botol)</h2>
-        <p>Daftar produk dengan persediaan di bawah batas minimum operasional (&lt; 2 Karton / 24 Botol)</p>
+        <h2>Peringatan Stok Kritis Gudang (&lt; 12 Botol)</h2>
+        <p>Daftar produk dengan persediaan di bawah batas minimum operasional (&lt; 2 Karton / 12 Botol)</p>
       </div>
       <div class="row-actions">
         <span class="badge <?= $total_produk_kritis > 0 ? 'danger' : 'success' ?>">
@@ -155,8 +155,8 @@ require_once '../../layouts/header.php';
             $no_kritis = 1;
             foreach ($produk_kritis as $pk): 
               $stok_botol  = (int)$pk['stok_aktual'];
-              $karton      = floor($stok_botol / 12);
-              $sisa_satuan = $stok_botol % 12;
+              $karton      = floor($stok_botol / 6);
+              $sisa_satuan = $stok_botol % 6;
               $is_habis    = ($stok_botol <= 0);
             ?>
               <tr class="<?= $is_habis ? 'tr-overdue-glow' : '' ?>">
@@ -189,7 +189,7 @@ require_once '../../layouts/header.php';
           <?php else: ?>
             <tr>
               <td colspan="7" class="table-empty">
-                <?= icon('check', 20) ?> Seluruh stok produk di gudang dalam kondisi aman (&ge; 24 botol).
+                Seluruh stok produk di gudang dalam kondisi aman (&ge; 12 botol).
               </td>
             </tr>
           <?php endif; ?>
@@ -212,7 +212,7 @@ require_once '../../layouts/header.php';
       <?php if ($res_highlight && pg_num_rows($res_highlight) > 0): ?>
         <?php while ($item = pg_fetch_assoc($res_highlight)):
             $stok_item = (int)$item['stok_aktual'];
-            $badge_cls = $stok_item <= 0 ? 'danger' : ($stok_item < 24 ? 'warn' : 'success');
+            $badge_cls = $stok_item <= 0 ? 'danger' : ($stok_item < 12 ? 'warn' : 'success');
         ?>
           <div class="list-item">
             <span class="thumb">
