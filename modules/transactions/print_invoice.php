@@ -4,7 +4,7 @@
  * File: modules/transactions/print_invoice.php
  * Fungsi: Merender struk/invoice resmi berdasarkan id_transaksi dengan Multi-table JOIN (transactions + users + customers + details + products).
  * Standar Mitra MKP Store (A5 Landscape):
- *   - Logo resmi MKP Store: assets/img/Logo.jpeg (Huruf L kapital)
+ *   - Logo resmi MKP Store: assets/img/siDrippLogo.png & Stempel: assets/img/stampleDripp.png
  *   - Identitas Toko & Kontak: Jl. Moch Juki No. 40 Malang | Telp: 081237569188 / 08999452617 | Email: cvmitrakembarpradipta@gmail.com
  *   - Penanda Sumber Transaksi & Rincian Ongkos Kirim (Ongkir)
  *   - Blok Terbilang Rupiah Otomatis (terbilang_rupiah)
@@ -113,7 +113,7 @@ if ($id_trx !== '') {
       <div class="invoice-scale-inner" id="invoice-scale-inner">
         <div class="invoice-top-band">
           <div class="invoice-brand-col">
-            <img src="<?= BASE_URL ?>assets/img/Logo.jpeg" alt="Logo MKP Store" class="invoice-logo">
+            <img src="<?= BASE_URL ?>assets/img/siDrippLogo.png" alt="Logo CV. Mitra Kembar Pradipta" class="invoice-logo">
             <div class="invoice-brand-text">
               <h2>CV. MITRA KEMBAR PRADIPTA</h2>
               <div class="invoice-company-sub">MKP STORE MALANG &middot; Distributor Sirup HORECA DRIPP </div>
@@ -258,8 +258,8 @@ if ($id_trx !== '') {
               <div class="invoice-sign-space">
                 <div class="invoice-stamp-wrap is-hidden" id="invoice-stamp-wrap">
                   <img
-                    src="<?= BASE_URL ?>assets/img/ttd-stempel-mkp.png"
-                    alt="TTD &amp; Stempel CV. Mitra Kembar Pradipta"
+                    src="<?= BASE_URL ?>assets/img/stampleDripp.png"
+                    alt="Stempel Resmi CV. Mitra Kembar Pradipta"
                     class="invoice-stamp-img"
                     id="invoice-stamp-img"
                   >

@@ -39,7 +39,7 @@ $menu = [
 <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
   <a class="brand" href="<?= $root . $sidebar_info['home'] ?>">
     <span class="brand-mark">
-      <img src="<?= BASE_URL ?>assets/img/Logo.jpeg" alt="MKP Store" class="brand-logo" onerror="this.classList.add('is-hidden'); this.nextElementSibling.style.display='flex';">
+      <img src="<?= BASE_URL ?>assets/img/siDrippLogo.png" alt="Logo CV. Mitra Kembar Pradipta" class="brand-logo" onerror="this.classList.add('is-hidden'); this.nextElementSibling.classList.add('is-active');">
       <span class="brand-fallback-box">MKP Store</span>
     </span>
     <span class="brand-text">
