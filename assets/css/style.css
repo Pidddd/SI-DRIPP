@@ -5744,3 +5744,110 @@ body.login-body {
     padding: 12px 16px 24px;
   }
 }
+
+/* Perbaikan Mobile Dashboard Header & Halaman Cetak Nota (khusus screen, aman dari @media print & PDF) */
+@media screen and (max-width: 780px) {
+  .card-head .row-actions,
+  .batch-head .row-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+  }
+  .card.flush > .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .invoice-box:not(.is-a5-export) .invoice-table-wrap {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .invoice-box:not(.is-a5-export) .invoice-table {
+    min-width: 640px;
+  }
+  .invoice-box:not(.is-a5-export) .invoice-table th:nth-child(4),
+  .invoice-box:not(.is-a5-export) .invoice-table th:nth-child(5),
+  .invoice-box:not(.is-a5-export) .invoice-table th:nth-child(6),
+  .invoice-box:not(.is-a5-export) .invoice-table td:nth-child(4),
+  .invoice-box:not(.is-a5-export) .invoice-table td:nth-child(5),
+  .invoice-box:not(.is-a5-export) .invoice-table td:nth-child(6) {
+    white-space: nowrap;
+  }
+  .invoice-box:not(.is-a5-export) .invoice-table th,
+  .invoice-box:not(.is-a5-export) .invoice-table td {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .card-head .row-actions .badge,
+  .batch-head .row-actions .badge {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .card-head .row-actions .btn,
+  .batch-head .row-actions .btn {
+    flex: 1 1 180px;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 34px;
+    padding: 6px 12px;
+    font-size: 12px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .page-actions:has(.invoice-action-controls) .grow {
+    display: none;
+  }
+  .invoice-action-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+  }
+  .invoice-action-controls .invoice-ttd-toggle {
+    width: 100%;
+    min-height: 44px;
+    padding: 7px 10px;
+    border-radius: 12px;
+    gap: 7px;
+    font-size: 11px;
+    line-height: 1.25;
+    justify-content: flex-start;
+  }
+  .invoice-action-controls .invoice-toggle-slider {
+    width: 32px;
+    height: 18px;
+  }
+  .invoice-action-controls .invoice-toggle-slider::after {
+    width: 14px;
+    height: 14px;
+  }
+  .invoice-action-controls .invoice-toggle-input:checked + .invoice-toggle-slider::after {
+    transform: translateX(14px);
+  }
+  .invoice-action-controls .invoice-toggle-label {
+    white-space: normal;
+    word-break: break-word;
+  }
+  .invoice-action-controls .btn {
+    width: 100%;
+    height: 40px;
+    padding: 0 10px;
+    font-size: 12px;
+    gap: 6px;
+    justify-content: center;
+  }
+  .invoice-box:not(.is-a5-export) {
+    padding: 14px;
+  }
+}

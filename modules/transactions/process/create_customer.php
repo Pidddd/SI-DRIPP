@@ -22,7 +22,7 @@ $nama_pt     = trim((string)($_POST['nama_pt'] ?? ''));
 $nama_pj     = trim((string)($_POST['nama_pj'] ?? ''));
 $nik_pj_raw  = trim((string)($_POST['nik_pj'] ?? ''));
 $nik_pj      = $nik_pj_raw !== '' ? $nik_pj_raw : null;
-$no_telp     = trim((string)($_POST['no_telp'] ?? ''));
+$no_telp_raw = trim((string)($_POST['no_telp'] ?? ''));
 $alamat_toko = trim((string)($_POST['alamat_toko'] ?? ''));
 
 if ($nama_pt === '' || $nama_pj === '' || $alamat_toko === '') {
@@ -30,10 +30,12 @@ if ($nama_pt === '' || $nama_pj === '' || $alamat_toko === '') {
     exit();
 }
 
-if ($no_telp !== '' && (!preg_match('/^[0-9]+$/', $no_telp) || strlen($no_telp) > 20)) {
-    header("Location: {$halaman_pos}?error=" . urlencode("Nomor telepon hanya boleh berisi angka (0-9) dan maksimal 20 digit."));
+if ($no_telp_raw !== '' && !preg_match('/^[0-9+\s-]+$/', $no_telp_raw)) {
+    header("Location: {$halaman_pos}?error=" . urlencode("Nomor telepon hanya boleh berisi angka, tanda +, spasi, atau tanda hubung (-)."));
     exit();
 }
+
+$no_telp = normalisasi_nomor_wa($no_telp_raw, '');
 
 // Cek duplikasi Nama PT
 $q_cek = "select id_customer from public.customers where lower(nama_pt) = lower($1) limit 1";

@@ -22,7 +22,7 @@ $nama_pt     = trim((string)($_POST['nama_pt'] ?? ''));
 $nama_pj     = trim((string)($_POST['nama_pj'] ?? ''));
 $nik_pj_raw  = trim((string)($_POST['nik_pj'] ?? ''));
 $nik_pj      = $nik_pj_raw !== '' ? $nik_pj_raw : null;
-$no_telp     = trim((string)($_POST['no_telp'] ?? ''));
+$no_telp_raw = trim((string)($_POST['no_telp'] ?? ''));
 $alamat_toko = trim((string)($_POST['alamat_toko'] ?? ''));
 
 if ($nama_pt === '' || $nama_pj === '' || $alamat_toko === '') {
@@ -31,11 +31,13 @@ if ($nama_pt === '' || $nama_pj === '' || $alamat_toko === '') {
     exit;
 }
 
-if ($no_telp !== '' && !preg_match('/^[0-9]+$/', $no_telp)) {
-    $_SESSION['error'] = 'Nomor telepon hanya boleh berisi angka (0-9) tanpa huruf, spasi, atau tanda baca.';
+if ($no_telp_raw !== '' && !preg_match('/^[0-9+\s-]+$/', $no_telp_raw)) {
+    $_SESSION['error'] = 'Nomor telepon hanya boleh berisi angka, tanda +, spasi, atau tanda hubung (-).';
     header('Location: ' . $redirect_url);
     exit;
 }
+
+$no_telp = normalisasi_nomor_wa($no_telp_raw, '');
 
 if (strlen($nama_pt) > 100 || strlen($nama_pj) > 100 || strlen($no_telp) > 20 || ($nik_pj !== null && strlen($nik_pj) > 20)) {
     $_SESSION['error'] = 'Panjang teks melebihi batas maksimum kolom (Nama PT/PJ maks. 100 karakter, NIK/Telepon maks. 20 karakter).';

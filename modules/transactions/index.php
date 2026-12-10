@@ -439,7 +439,7 @@ $palet = [
           </div>
           <div class="field field-tight">
             <label for="input_manual_kontak">No. WhatsApp / Kontak</label>
-            <input type="text" id="input_manual_kontak" class="input mono" placeholder="081234567890" maxlength="15" oninput="syncManualCustomer()">
+            <input type="tel" inputmode="tel" id="input_manual_kontak" class="input mono" placeholder="Contoh: +62 812-3456-7890" maxlength="25" data-phone-input oninput="syncManualCustomer()">
           </div>
         </div>
       </div>
@@ -642,7 +642,7 @@ $palet = [
 
         <div class="field">
           <label for="modal_no_telp">No. Telepon / WhatsApp Toko (Opsional)</label>
-          <input type="text" inputmode="numeric" id="modal_no_telp" name="no_telp" class="input mono" placeholder="Opsional, hanya angka 0-9 (contoh: 081234567890)" maxlength="20">
+          <input type="tel" inputmode="tel" id="modal_no_telp" name="no_telp" class="input mono" placeholder="Contoh: +62 812-3456-7890 atau 0812..." maxlength="25" data-phone-input>
         </div>
 
         <div class="field">
@@ -846,11 +846,12 @@ function tutupModalMitra() {
     var noTelpInput = document.getElementById('modal_no_telp');
     if (!noTelpInput) return;
     var telpVal = noTelpInput.value.trim();
-    if (!/^[0-9]*$/.test(telpVal)) {
+    var telpDigits = telpVal.replace(/[^0-9]/g, '');
+    if (!/^[0-9+\s-]*$/.test(telpVal) || telpDigits.length > 20) {
       e.preventDefault();
       if (typeof window.showAlertModal === 'function') {
         window.showAlertModal(
-          'Nomor telepon hanya boleh berisi angka (0–9) tanpa huruf, spasi, atau tanda baca.',
+          'Nomor telepon hanya boleh berisi angka, tanda +, spasi, atau tanda hubung (-) dengan maksimal 20 digit.',
           { title: 'Validasi Data Mitra', tone: 'warn', focusEl: noTelpInput }
         );
       } else {

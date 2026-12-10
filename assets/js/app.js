@@ -1304,4 +1304,21 @@
     initAllSdSelects(document);
   }
 
+  // Pembersih ringan input nomor WhatsApp/Telepon (izinkan angka, +, spasi, dan -)
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!el || !el.matches || !el.matches('[data-phone-input]')) return;
+    var raw = el.value || '';
+    var cleaned = raw.replace(/[^0-9+\s-]/g, '');
+    if (cleaned !== raw) {
+      var pos = el.selectionStart;
+      var removedBefore = raw.slice(0, pos == null ? raw.length : pos).replace(/[0-9+\s-]/g, '').length;
+      el.value = cleaned;
+      if (pos != null && el.setSelectionRange) {
+        var nextPos = Math.max(0, pos - removedBefore);
+        el.setSelectionRange(nextPos, nextPos);
+      }
+    }
+  }, true);
+
 })();
