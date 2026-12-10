@@ -141,34 +141,51 @@ if (!function_exists('normalisasi_role')) {
     }
 }
 
-// Inisialisasi & pencarian foto produk riil di folder assets/img/products/
+// Normalisasi nomor telepon / WhatsApp menjadi format angka 62... (maks 20 digit sesuai varchar(20))
+if (!function_exists('normalisasi_nomor_wa')) {
+    function normalisasi_nomor_wa($nomor, $default_kosong = '') {
+        $digits = preg_replace('/[^0-9]/', '', trim((string)$nomor));
+        if ($digits === '') {
+            return $default_kosong;
+        }
+        if (strpos($digits, '62') === 0) {
+            $normalized = $digits;
+        } elseif (strpos($digits, '0') === 0) {
+            $normalized = '62' . substr($digits, 1);
+        } elseif (strpos($digits, '8') === 0) {
+            $normalized = '62' . $digits;
+        } else {
+            $normalized = $digits;
+        }
+        return substr($normalized, 0, 20);
+    }
+}
+
+// Pencarian foto produk permanen di folder assets/img/products/
 if (!function_exists('cari_foto_produk')) {
-    function cari_foto_produk($id_product = '', $label_atau_nama = '') {
+    function cari_foto_produk($id_product = '', $label_atau_nama = '', $foto_db = '') {
         $dir = __DIR__ . '/../assets/img/products';
         if (!is_dir($dir)) {
             @mkdir($dir, 0777, true);
         }
 
-        // Auto-seed 3 sampel foto produk awal jika tersedia di folder scratch lokal
-        $sample_dir = 'C:/Users/IdeaPad/.gemini/antigravity/brain/84dbb809-5e5d-4edb-84cb-f4cc5dc29e79/scratch/sample_photos';
-        if (is_dir($sample_dir)) {
-            $seeds = [
-                'DRP-HZN-760.jpg' => $sample_dir . '/Hazelnut dripp syrup.jpg',
-                'DRP-PWD-CHO.jpg' => $sample_dir . '/chcocolate powder.jpg',
-                'DRP-PWD-RDV.jpg' => $sample_dir . '/chcocolate powder.jpg',
-                'PRD-013.jpg'     => $sample_dir . '/matcha powder.jpg',
-            ];
-            foreach ($seeds as $dest_name => $src_path) {
-                $dest_path = $dir . '/' . $dest_name;
-                if (!file_exists($dest_path) && file_exists($src_path)) {
-                    @copy($src_path, $dest_path);
-                }
+        // 0. Cek path/nama file dari kolom database foto_produk jika tersedia
+        $foto_db = trim((string)$foto_db);
+        if ($foto_db !== '') {
+            $norm_db = ltrim(str_replace('\\', '/', $foto_db), '/');
+            if (strpos($norm_db, 'assets/img/products/') === 0) {
+                $base_name = basename($norm_db);
+            } else {
+                $base_name = basename($norm_db);
+            }
+            if ($base_name !== '' && is_file($dir . '/' . $base_name)) {
+                return 'assets/img/products/' . $base_name;
             }
         }
 
         $exts = ['jpg', 'jpeg', 'png', 'webp'];
 
-        // 1. Cek berdasarkan ID Produk langsung (contoh: DRP-HZN-760.jpg)
+        // 1. Cek berdasarkan ID Produk langsung (contoh: PRD-001.jpeg)
         $clean_id = preg_replace('/[^A-Za-z0-9_\-]/', '', (string)$id_product);
         if ($clean_id !== '') {
             foreach ($exts as $ext) {
@@ -178,19 +195,23 @@ if (!function_exists('cari_foto_produk')) {
             }
         }
 
-        // 2. Cek berdasarkan pemetaan index.json (untuk pencocokan label 10 karakter di POS)
+        // 2. Cek berdasarkan pemetaan index.json (untuk pencocokan label di POS)
         $idx_file = $dir . '/index.json';
         if (file_exists($idx_file)) {
             $map = @json_decode((string)@file_get_contents($idx_file), true);
             if (is_array($map)) {
+                $key_id    = strtolower(trim((string)$id_product));
                 $key_label = strtolower(trim((string)$label_atau_nama));
+                if ($key_id !== '' && isset($map[$key_id]) && file_exists($dir . '/' . $map[$key_id])) {
+                    return 'assets/img/products/' . $map[$key_id];
+                }
                 if ($key_label !== '' && isset($map[$key_label]) && file_exists($dir . '/' . $map[$key_label])) {
                     return 'assets/img/products/' . $map[$key_label];
                 }
             }
         }
 
-        // 3. Pencocokan cerdas berdasarkan kata kunci nama produk / potongan 10 karakter di POS
+        // 3. Fallback kata kunci untuk produk tanpa file <id_product> khusus
         $teks = strtolower(trim($id_product . ' ' . $label_atau_nama));
         if ($teks !== '') {
             if ((strpos($teks, 'haze') !== false || strpos($teks, 'hzn') !== false) && file_exists($dir . '/DRP-HZN-760.jpg')) {
@@ -199,8 +220,8 @@ if (!function_exists('cari_foto_produk')) {
             if ((strpos($teks, 'powd') !== false || strpos($teks, 'choc') !== false || strpos($teks, 'velvet') !== false) && file_exists($dir . '/DRP-PWD-RDV.jpg')) {
                 return 'assets/img/products/DRP-PWD-RDV.jpg';
             }
-            if ((strpos($teks, 'dancom') !== false || strpos($teks, 'matcha') !== false || strpos($teks, 'prd-013') !== false) && file_exists($dir . '/PRD-013.jpg')) {
-                return 'assets/img/products/PRD-013.jpg';
+            if (strpos($teks, 'matcha') !== false && file_exists($dir . '/PRD-058.jpg')) {
+                return 'assets/img/products/PRD-058.jpg';
             }
         }
 

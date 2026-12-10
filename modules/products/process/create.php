@@ -66,8 +66,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $mode                = isset($_POST['mode']) ? trim($_POST['mode']) : 'create';
 $id_product          = isset($_POST['id_product']) ? trim($_POST['id_product']) : '';
 $nama_barang         = isset($_POST['nama_barang']) ? trim($_POST['nama_barang']) : '';
-$harga_beli          = isset($_POST['harga_beli']) ? max(0, (int) $_POST['harga_beli']) : 0;
-$harga_jual          = isset($_POST['harga_jual']) ? max(0, (int) $_POST['harga_jual']) : 0;
+$harga_beli_raw      = isset($_POST['harga_beli']) ? preg_replace('/[^0-9]/', '', (string) $_POST['harga_beli']) : '';
+$harga_jual_raw      = isset($_POST['harga_jual']) ? preg_replace('/[^0-9]/', '', (string) $_POST['harga_jual']) : '';
+$harga_beli          = $harga_beli_raw !== '' ? max(0, (int) $harga_beli_raw) : 0;
+$harga_jual          = $harga_jual_raw !== '' ? max(0, (int) $harga_jual_raw) : 0;
 $categoryid_category = isset($_POST['categoryid_category']) ? (int) $_POST['categoryid_category'] : 0;
 
 if ($id_product === '' || $nama_barang === '' || $categoryid_category <= 0) {

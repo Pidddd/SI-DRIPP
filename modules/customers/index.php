@@ -260,13 +260,14 @@ $jml_tampil = count($customers);
         <div class="field">
           <label for="field_no_telp">No. Telepon / WhatsApp Toko (Opsional)</label>
           <input
-            type="text"
-            inputmode="numeric"
+            type="tel"
+            inputmode="tel"
             id="field_no_telp"
             name="no_telp"
             class="input mono"
-            maxlength="20"
-            placeholder="Opsional, hanya angka 0-9 (contoh: 081234567890)"
+            maxlength="25"
+            data-phone-input
+            placeholder="Contoh: +62 812-3456-7890 atau 0812..."
           >
         </div>
 
@@ -400,9 +401,10 @@ $jml_tampil = count($customers);
         return;
       }
       var telpVal = fNoTelp.value.trim();
-      if (!/^[0-9]*$/.test(telpVal)) {
+      var telpDigits = telpVal.replace(/[^0-9]/g, '');
+      if (!/^[0-9+\s-]*$/.test(telpVal) || telpDigits.length > 20) {
         e.preventDefault();
-        showValidationAlert('Nomor telepon hanya boleh berisi angka (0-9) tanpa huruf, spasi, atau tanda baca.', fNoTelp);
+        showValidationAlert('Nomor telepon hanya boleh berisi angka, tanda +, spasi, atau tanda hubung (-) dengan maksimal 20 digit.', fNoTelp);
         return;
       }
       if (fAlamat.value.trim() === '') {

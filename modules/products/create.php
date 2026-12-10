@@ -107,15 +107,21 @@ require_once '../../layouts/header.php';
             <input type="text" id="nama_barang" name="nama_barang" class="input" value="<?= htmlspecialchars($prod['nama_barang']) ?>" placeholder="Contoh: DRIPP Syrup Caramel 760 ml" maxlength="150" required>
         </div>
 
+        <?php
+        $harga_beli_clean = preg_replace('/[^0-9]/', '', (string)$prod['harga_beli']);
+        $harga_jual_clean = preg_replace('/[^0-9]/', '', (string)$prod['harga_jual']);
+        $harga_beli_fmt   = ($harga_beli_clean !== '') ? number_format((int)$harga_beli_clean, 0, ',', '.') : '';
+        $harga_jual_fmt   = ($harga_jual_clean !== '') ? number_format((int)$harga_jual_clean, 0, ',', '.') : '';
+        ?>
         <div class="form-row">
             <div class="field">
                 <label for="harga_beli">Harga Beli / Modal (Rp)</label>
-                <input type="number" id="harga_beli" name="harga_beli" class="input mono" value="<?= htmlspecialchars($prod['harga_beli']) ?>" min="0" step="500" placeholder="Contoh: 85000" required>
+                <input type="text" inputmode="numeric" id="harga_beli" name="harga_beli" class="input mono" value="<?= htmlspecialchars($harga_beli_fmt) ?>" placeholder="Contoh: 85.000" autocomplete="off" required>
             </div>
 
             <div class="field">
                 <label for="harga_jual">Harga Jual (Rp)</label>
-                <input type="number" id="harga_jual" name="harga_jual" class="input mono" value="<?= htmlspecialchars($prod['harga_jual']) ?>" min="0" step="500" placeholder="Contoh: 105000" required>
+                <input type="text" inputmode="numeric" id="harga_jual" name="harga_jual" class="input mono" value="<?= htmlspecialchars($harga_jual_fmt) ?>" placeholder="Contoh: 78.800" autocomplete="off" required>
             </div>
         </div>
 
@@ -166,6 +172,52 @@ require_once '../../layouts/header.php';
                 chipLabel.textContent = 'Pilih Berkas Foto';
             }
         }
+
+        (function () {
+            function formatAngkaRibuan(raw) {
+                var digits = String(raw || '').replace(/[^0-9]/g, '');
+                if (digits === '') return '';
+                digits = digits.replace(/^0+(?=\d)/, '');
+                return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            }
+
+            function bindInputRibuan(el) {
+                if (!el) return;
+                el.value = formatAngkaRibuan(el.value);
+
+                el.addEventListener('input', function () {
+                    var start = el.selectionStart;
+                    var beforeDigits = el.value.slice(0, start == null ? el.value.length : start).replace(/[^0-9]/g, '').length;
+                    var formatted = formatAngkaRibuan(el.value);
+                    el.value = formatted;
+
+                    if (start != null && el.setSelectionRange) {
+                        var pos = 0;
+                        var seen = 0;
+                        while (pos < formatted.length && seen < beforeDigits) {
+                            if (/[0-9]/.test(formatted.charAt(pos))) seen++;
+                            pos++;
+                        }
+                        el.setSelectionRange(pos, pos);
+                    }
+                });
+            }
+
+            var inputBeli = document.getElementById('harga_beli');
+            var inputJual = document.getElementById('harga_jual');
+            bindInputRibuan(inputBeli);
+            bindInputRibuan(inputJual);
+
+            var formEl = inputBeli ? inputBeli.form : null;
+            if (formEl) {
+                formEl.addEventListener('reset', function () {
+                    setTimeout(function () {
+                        if (inputBeli) inputBeli.value = formatAngkaRibuan(inputBeli.value);
+                        if (inputJual) inputJual.value = formatAngkaRibuan(inputJual.value);
+                    }, 0);
+                });
+            }
+        })();
         </script>
 
         <div class="callout amber">

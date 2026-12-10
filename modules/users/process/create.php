@@ -27,7 +27,7 @@ $jenis_kelamin   = trim($_POST['jenis_kelamin'] ?? 'Laki-laki');
 $username        = trim($_POST['username'] ?? '');
 $email           = trim($_POST['email'] ?? '');
 $no_telp_raw     = trim($_POST['no_telp'] ?? '');
-$no_telp         = $no_telp_raw !== '' ? $no_telp_raw : null;
+$no_telp         = normalisasi_nomor_wa($no_telp_raw, null);
 $password_mentah = $_POST['password'] ?? '';
 $role            = normalisasi_role($_POST['role'] ?? 'kasir');
 

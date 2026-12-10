@@ -99,7 +99,7 @@ $is_editing_self = ($edit_user && $active_uid > 0 && (int)$edit_user['id_user'] 
 
       <div class="field">
         <label for="no_telp">Nomor Telepon</label>
-        <input type="tel" id="no_telp" name="no_telp" class="input mono" maxlength="20" value="<?= e($edit_user['no_telp'] ?? '') ?>" placeholder="08xxxxxxxxxx">
+        <input type="tel" inputmode="tel" id="no_telp" name="no_telp" class="input mono" maxlength="25" data-phone-input value="<?= e($edit_user['no_telp'] ?? '') ?>" placeholder="Contoh: +62 812-3456-7890">
       </div>
     </div>
 

@@ -28,7 +28,7 @@ $id_transaksi        = 'TRX-' . date('Ymd-His');
 $userid_user         = !empty($_POST['userid_user']) ? (int)$_POST['userid_user'] : (int)($_SESSION['id_user'] ?? 1);
 $customerid_customer = !empty($_POST['customerid_customer']) ? (int)$_POST['customerid_customer'] : null;
 $nama_pelanggan      = trim($_POST['nama_pelanggan'] ?? 'Pelanggan Walk-In');
-$kontak_pelanggan    = trim($_POST['kontak_pelanggan'] ?? '-');
+$kontak_pelanggan    = normalisasi_nomor_wa($_POST['kontak_pelanggan'] ?? '', '-');
 
 // Jika customerid_customer ada, sinkronkan snapshot nama_pt dan no_telp dari tabel customers
 if (!empty($customerid_customer)) {
@@ -37,7 +37,7 @@ if (!empty($customerid_customer)) {
     if ($res_cust && pg_num_rows($res_cust) > 0) {
         $c_data = pg_fetch_assoc($res_cust);
         $nama_pelanggan   = $c_data['nama_pt'];
-        $kontak_pelanggan = $c_data['no_telp'];
+        $kontak_pelanggan = normalisasi_nomor_wa($c_data['no_telp'] ?? '', '-');
     }
 }
 
