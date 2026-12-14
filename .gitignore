@@ -19,4 +19,12 @@ composer.lock
 .env.local
 
 # Database credentials - JANGAN di-commit
-config/database.php
+config/db_pass.local.php
+
+# File manajemen tugas & CSV internal lokal (di-ignore agar tidak mengotori repo GitHub)
+docs/WBS_Revisi_Dosen.md
+docs/Master_ToDo_PBL_SI-DRIPP.csv
+docs/ToDo_Sprint_Minggu11_12.csv
+docs/*.csv
+docs/presentasi_basis_data_lanjut.sql
+docs/PETA_KONSEP_DATABASE.md

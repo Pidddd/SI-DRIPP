@@ -1,190 +1,140 @@
-# 🛒 SI-DRIPP (Sistem Informasi Pendataan Stok dan Transaksi)
+# SI-DRIPP — Sistem Informasi Pendataan Stok dan Transaksi Grosir
 
-> **CV Mitra Kembar Pradipta (MKP Store)**
+> **Mitra Industri:** CV Mitra Kembar Pradipta (MKP Store Malang)  
+> **Live Demo:** [https://si-dripp.onrender.com](https://si-dripp.onrender.com)
 
-SI-DRIPP adalah sistem informasi berbasis web yang dirancang khusus untuk mendigitalkan dan mengotomatisasi proses bisnis di CV Mitra Kembar Pradipta (MKP Store). Sistem ini menangani alur dari pengelolaan master data produk, pencatatan pergerakan stok gudang secara real-time, pemrosesan transaksi kasir (Point of Sales), hingga manajemen piutang (Term of Payment) pelanggan secara terpusat.
-
----
-
-## ✨ Fitur Utama
-
-- **Autentikasi Multi-Role:** Akses aman yang dibedakan berdasarkan peran (Super Admin, Kasir, Gudang).
-- **Master Data Management:** Pengelolaan katalog produk dan data karyawan.
-- **Inventory Tracking:** Pencatatan stok masuk (_restock_), barang cacat (_defect_), dan penyesuaian stok (_stock opname_).
-- **Point of Sales (POS):** Antarmuka kasir untuk memproses transaksi penjualan, menghitung diskon otomatis, dan mencetak nota.
-- **Manajemen TOP (Piutang):** Pelacakan tagihan pelanggan yang belum lunas beserta fitur pelunasannya.
+**SI-DRIPP** adalah aplikasi sistem informasi berbasis web yang dirancang untuk mendigitalkan dan mengotomatisasi proses bisnis distribusi grosir pada **CV Mitra Kembar Pradipta (MKP Store Malang)**. Sistem ini mengintegrasikan pengelolaan katalog produk, pelacakan stok gudang berbasis kedaluwarsa (*First Expired, First Out* / FEFO), pemrosesan transaksi kasir (*Point of Sales*), pencetakan nota A5 digital, manajemen piutang pelanggan (*Term of Payment* / TOP), hingga pelaporan penjualan secara terpusat.
 
 ---
 
-## ✅ Checklist Pengerjaan Keseluruhan Fitur
+## Fitur Utama
 
-**👑 Hak Akses: Super Admin**
-
-- [ ] Manajemen Pengguna: Pendaftaran akun staf baru, pembaruan data staf, dan penetapan role akses mutlak.
-
-**💼 Hak Akses: Admin (Manajer / Owner)**
-
-- [ ] Dashboard Analitik: Menampilkan total omzet dan peringatan "Sisa Stok Menipis" untuk stok di bawah 2 karton.
-- [ ] Kelola Master Data Produk: CRUD nama barang, kategori, dan vendor.
-- [ ] Manajemen Piutang (TOP): Penyortiran jatuh tempo teratas dan integrasi tombol pesan WhatsApp ke pelanggan.
-- [ ] Rekapitulasi Penjualan Global: Filter rentang waktu dan ekspor data ke format PDF/Spreadsheet.
-- [ ] Keamanan Data: Proteksi fitur hapus data riwayat operasional menggunakan verifikasi PIN.
-
-**💵 Hak Akses: Petugas Kasir**
-
-- [ ] Katalog POS Interaktif: Kalkulasi otomatis diskon MOQ untuk minimal pembelian 2 karton.
-- [ ] Formulir Checkout: Opsi status pembayaran Lunas atau Piutang (TOP) beserta input batas tempo (hari) manual.
-- [ ] Transaksi Real-time: Pencetakan otomatis invoice ke format PDF dan pemotongan stok global secara otomatis.
-- [ ] Riwayat Transaksi Kasir: Melihat detail pesanan harian dan kontak pembeli.
-
-**📦 Hak Akses: Staf Gudang**
-
-- [ ] Modul Barang Masuk: Menambah stok dari pabrik/vendor (status default lunas).
-- [ ] Modul Barang Defect: Memisahkan stok cacat/rusak dengan kolom keterangan alasan spesifik.
-- [ ] Modul Stock Opname Interaktif: Sinkronisasi data sistem vs fisik dengan input selisih (+1/-1) dan indikator validasi warna.
+- **Autentikasi Multi-Role & Keamanan Akun:** Kontrol akses berbasis peran (`super_admin`, `admin`, `kasir`, `staf_gudang`), perlindungan sesi terpusat, serta pemulihan kata sandi menggunakan kode OTP via email (Brevo API).
+- **Dasbor Analitik & Peringatan Dini:** Ringkasan total produk, kategori, transaksi harian, akses cepat operasional, serta notifikasi otomatis untuk stok kritis (`< 12 botol` / `2 karton`).
+- **Manajemen Master Data:** Pengelolaan terpusat untuk kategori produk, katalog produk (konversi `1 karton = 6 botol`), data mitra pelanggan (PT/HORECA), dan manajemen akun staf.
+- **Inventaris Gudang Berbasis FEFO:**
+  - Pencatatan penerimaan barang masuk (*restock*) per kode *batch* dan tanggal kedaluwarsa.
+  - Pencatatan barang rusak/cacat (*defect*) beserta alasan kerusakan.
+  - Audit penyesuaian stok fisik vs sistem (*stock opname*).
+- **Kasir Point of Sales (POS) & Nota A5:**
+  - Kalkulasi otomatis diskon grosir untuk pembelian minimal 2 karton, pemisahan biaya ongkos kirim, serta pencatatan sumber transaksi (`Umum` / `Shopee`).
+  - Dukungan pembayaran **Tunai/Lunas** maupun **Piutang Tempo (TOP)** dengan pemotongan stok *batch* FEFO secara otomatis.
+  - Cetak nota transaksi ukuran **A5 Landscape** siap cetak lengkap dengan stempel digital perusahaan.
+- **Manajemen Piutang (TOP):** Pemantauan tagihan jatuh tempo dengan prioritas *overdue*, pelunasan transaksi, serta tombol pengingat tagihan WhatsApp sekali klik.
+- **Rekap Laporan Penjualan & Ekspor:** Filter riwayat transaksi berdasarkan rentang tanggal, perhitungan otomatis omzet dan estimasi laba kotor, serta ekspor laporan ke format **PDF**, **Excel**, dan **Google Sheets**.
 
 ---
 
-## 👥 Role Pengguna
-Sistem bersifat tertutup (tanpa fitur registrasi publik) dengan 4 role utama[cite: 2]:
-1. `super_admin`
-2. `admin`
-3. `kasir`
-4. `staf_gudang`
+## Matriks Hak Akses Pengguna
+
+Sistem bersifat tertutup (pendaftaran akun hanya dikelola oleh Super Admin) dengan 4 peran utama:
+
+| Role | Tanggung Jawab & Hak Akses Utama |
+| :--- | :--- |
+| **`super_admin`** | Akses penuh ke seluruh modul operasional serta manajemen pendaftaran, pembaruan, dan penghapusan akun pengguna. |
+| **`admin`** | Dasbor analitik, manajemen kategori, master produk, data mitra pelanggan, manajemen piutang (TOP), dan rekap laporan penjualan. |
+| **`kasir`** | Pemrosesan transaksi pada layar Kasir POS, pencetakan nota A5, pemantauan riwayat transaksi, dan pengelolaan piutang pelanggan. |
+| **`staf_gudang`** | Pemantauan stok per *batch* FEFO, input barang masuk (*restock*), pencatatan barang cacat (*defect*), dan pelaksanaan *stock opname*. |
 
 ---
 
-## 🛠️ Tech Stack
+## Arsitektur & Teknologi
 
-- **Bahasa Pemrograman:** PHP Native (Prosedural, Non-OOP, Non-Framework)
-- **Database:** MySQL / MariaDB
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript
-- **Version Control:** Git & GitHub
-- **Design/Prototyping:** Figma
+Proyek ini dikembangkan menggunakan pendekatan **PHP Native Prosedural Terstruktur** tanpa *framework* pihak ketiga untuk menjaga performa eksekusi yang ringan dan pemeliharaan kode yang transparan:
 
-## 👥 Tim Pengembang (Kelompok 4 - 404: Error Found)
+- **Backend:** PHP 8.2 (Prosedural Terstruktur, pemisahan lapisan tampilan antarmuka dan skrip pemrosesan `process/`)
+- **Database:** PostgreSQL (Supabase Cloud & PostgreSQL Lokal)
+- **Frontend:** HTML5, CSS3 (*Custom Bento Grid & Responsive Layout*), Vanilla JavaScript
+- **Deployment & Kontainer:** Docker (`php:8.2-apache`) pada Render Web Service
 
-| Nama                         |      NIM       | Role                       |
-| :--------------------------- | :------------: | :------------------------- |
-| Ahmad Rafid Riqkullah        | [254107020078] | Project Manager & Database |
-| I Gusti Agung Timothy P.A.P. | [254107020157] | Front-End & Documentation  |
-| Inas Asami El Murtadho       | [254107020165] | Front-End & UI/UX          |
-| Muhammad Toriq Januarsyah    | [254107020075] | Back-End & QA              |
+---
 
-## 📂 Struktur Folder Proyek
+## Struktur Direktori Produksi
+
 ```text
 SI-DRIPP/
-├── .github/
-│   ├── pull_request_template.md     (Template checklist saat tim bikin PR)
-│   └── workflows/
-│       ├── auto-reviewer.yml        (Robot pengecek kode GitHub)
-│       └── php-test.yml             (Robot pengetes kode GitHub)
-│
-├── assets/                          (Folder khusus Frontend / Tampilan)
+├── assets/
 │   ├── css/
-│   │   └── style.css                (File desain warna dan tata letak)
-│   ├── img/
-│   │   └── .gitkeep                 (Tempat nyimpan logo/gambar)
+│   │   └── style.css              # Stylesheet utama aplikasi & tampilan cetak nota
+│   ├── img/                       # Logo perusahaan, stempel digital, & gambar produk
 │   └── js/
-│       └── app.js                   (File javascript untuk interaksi UI)
-│
-├── components/                      (Folder potongan UI yang dipakai berulang)
-│   ├── footer.php                   (Tag penutup HTML & pemanggil JS)
-│   ├── header.php                   (Tag pembuka HTML, Navbar atas, pemanggil CSS)
-│   └── sidebar.php                  (Menu navigasi kiri, dinamis sesuai role)
-│
-├── config/                          (Folder Inti / Mesin Backend)
-│   ├── auth_guard.php               (Polisi Penjaga: Cek session & cegah akses ilegal)
-│   ├── bootstrap.php                (File Utama: Jalankan session, panggil guard & db)
-│   ├── database.example.php         (Template koneksi DB yang di-push ke GitHub - PASSWORD KOSONG)
-│   └── helper.php                   (Kumpulan fungsi bantuan: format_rupiah, sanitasi)
-│
-├── docs/                            (Dokumen referensi tim)
-│   └── sidripp_database.sql         (File SQL untuk di-import ke phpMyAdmin)
-│
-├── modules/                         (Ruang Kerja Utama Fitur Aplikasi)
-│   │
-│   ├── auth/                        (Modul Login)
-│   │   ├── login.php                (UI: Halaman form login)
-│   │   └── process/                 (Backend: Folder khusus pemrosesan)
-│   │       ├── login.php            (Cek password ke DB, set session)
-│   │       └── logout.php           (Hancurkan session, tendang ke luar)
-│   │
-│   ├── categories/                  (Modul Master Kategori)
-│   │   ├── create.php               (UI: Form tambah kategori)
-│   │   ├── index.php                (UI: Tabel daftar kategori)
-│   │   └── process/
-│   │       └── create.php           (Backend: INSERT kategori ke DB)
-│   │
-│   ├── dashboard/                   (Modul Halaman Utama setelah Login)
-│   │   └── index.php                (UI: Menampilkan ringkasan/widget statistik)
-│   │
-│   ├── inventory/                   (Modul Gudang)
-│   │   ├── defects.php              (UI: Form laporan barang rusak)
-│   │   ├── stock_in.php             (UI: Form barang masuk dari vendor)
-│   │   ├── stock_opname.php         (UI: Form pengecekan stok fisik vs sistem)
-│   │   └── process/
-│   │       ├── defects.php          (Backend: Simpan data defect & kurangi stok aktual)
-│   │       ├── stock_in.php         (Backend: Tambah stok aktual produk)
-│   │       └── stock_opname.php     (Backend: Hitung selisih & simpan histori)
-│   │
-│   ├── products/                    (Modul Master Produk)
-│   │   ├── create.php               (UI: Form tambah produk baru)
-│   │   ├── index.php                (UI: Tabel katalog produk)
-│   │   └── process/
-│   │       └── create.php           (Backend: INSERT produk baru ke DB)
-│   │
-│   ├── receivables/                 (Modul Piutang / Belum Lunas)
-│   │   ├── index.php                (UI: Tabel daftar transaksi yang belum lunas)
-│   │   └── process/
-│   │       └── update_status.php    (Backend: Ubah status dari Belum Lunas jadi Lunas)
-│   │
-│   ├── reports/                     (Modul Laporan / Cetak PDF)
-│   │   ├── index.php                (UI: Tampilan filter tanggal laporan)
-│   │   └── process/
-│   │       └── export_pdf.php       (Backend: Query raksasa & generate PDF)
-│   │
-│   ├── transactions/                (Modul Kasir / POS)
-│   │   ├── index.php                (UI: Layar kasir tempat milih barang & input qty)
-│   │   ├── print_invoice.php        (UI: Tampilan struk nota untuk di-print)
-│   │   └── process/
-│   │       └── checkout.php         (Backend: INSERT transaksi, hitung diskon MOQ, potong stok)
-│   │
-│   └── users/                       (Modul Manajemen Pengguna & Role)
-│       ├── create.php               (UI: Form tambah akun)
-│       ├── index.php                (UI: Tabel daftar user (Admin, Kasir, dll))
-│       └── process/
-│           └── create.php           (Backend: INSERT user baru ke DB)
-│
-├── .gitignore                       (Aturan: Daftar file yang DILARANG masuk GitHub)
-├── AI-GUIDE.md                      (Prompt wajib jika tim mau pakai ChatGPT/Gemini)
-├── index.php                        (Router: Mengarahkan user yang baru buka web)
-├── README.md                        (Profil proyek, cara install)
-├── SOP.md                           (Aturan workflow Git & standar kode)
-└── ToDo.md                          (Checklist pembagian tugas tim)
-
+│       └── app.js                 # Logika interaktif antarmuka pengguna
+├── config/
+│   ├── auth_guard.php             # Middleware validasi sesi dan pembatasan hak akses role
+│   ├── bootstrap.php              # Inisialisasi sesi, zona waktu WIB, konstanta BASE_PATH & BASE_URL
+│   ├── database.example.php       # Contoh template konfigurasi koneksi database
+│   ├── database.php               # Koneksi PostgreSQL berbasis environment variable
+│   ├── env.php                    # Pembaca konfigurasi file .env lokal
+│   └── helper.php                 # Fungsi bantuan pemformatan mata uang, tanggal, & utilitas
+├── docs/
+│   └── sidripp_database.sql       # Skema lengkap tabel, relasi, constraint, dan data awal PostgreSQL
+├── layouts/
+│   ├── footer.php                 # Penutup struktur HTML & pemuatan skrip global
+│   ├── header.php                 # Pembuka struktur HTML, metadata, & stylesheet
+│   ├── mock_data.php              # Struktur referensi pendukung komponen layout
+│   └── sidebar.php                # Navigasi menu dinamis sesuai role pengguna
+├── modules/
+│   ├── auth/                      # Autentikasi login, logout, lupa password, & verifikasi OTP
+│   ├── categories/                # Pengelolaan kategori produk
+│   ├── customers/                 # Pengelolaan data mitra pelanggan (PT/HORECA)
+│   ├── dashboard/                 # Dasbor ringkasan operasional & peringatan stok kritis
+│   ├── inventory/                 # Manajemen stok batch FEFO, barang masuk, defect, & stock opname
+│   ├── products/                  # Manajemen katalog master produk
+│   ├── receivables/               # Manajemen piutang tempo (TOP) & pengingat tagihan
+│   ├── reports/                   # Rekapitulasi penjualan & ekspor PDF, Excel, Google Sheets
+│   ├── transactions/              # Kasir POS, riwayat transaksi, & cetak nota A5
+│   └── users/                     # Manajemen akun & hak akses staf
+├── .dockerignore                  # Daftar pengecualian build image Docker
+├── .env.example                   # Template variabel lingkungan (.env)
+├── .gitignore                     # Daftar file sensitif & lokal yang dikecualikan dari Git
+├── Dockerfile                     # Konfigurasi container PHP 8.2 Apache + ekstensi PostgreSQL/ZIP/GD
+├── index.php                      # Entry point & pengarah sesi pengguna
+└── README.md                      # Dokumentasi utama proyek
 ```
 
---- 
-## 💡 Apa Itu PHP Native & Cara Menjalankannya?
-
-**PHP Native** berarti kita membangun sistem ini dari nol menggunakan bahasa PHP murni, tanpa menggunakan kerangka kerja (_framework_) pihak ketiga seperti Laravel atau CodeIgniter. Semua logika bisnis (tambah, edit, hapus data) dan koneksi database kita tulis sendiri menggunakan _Object-Oriented Programming_ (OOP) agar performanya ringan dan cepat.
-
-### 🧠 Penjelasan PHP Native Prosedural
-
-- Proyek ini dibangun menggunakan PHP Native Prosedural Terstruktur.
-- Tanpa Framework: Kami tidak menggunakan Laravel, CodeIgniter, atau framework lainnya.
-- Tanpa OOP (Object-Oriented Programming): Kami tidak menggunakan Class, Object, Inheritance, atau arsitektur MVC murni. Semua logika ditulis secara berurutan menggunakan blok function atau pemrosesan skrip langsung.
-- Pemisahan Tampilan & Logika: Meskipun prosedural, kode tidak ditumpuk dalam satu file. File yang menampilkan antarmuka HTML dipisah dari file yang melakukan eksekusi ke database (biasanya diawali dengan process\_).
-
-**Langkah Menjalankan Aplikasi di Komputer Lokal:**
-
-1. **Siapkan Server Lokal:** Pastikan kamu sudah menginstal **XAMPP** atau **Laragon**.
-2. **Nyalakan Service:** Buka aplikasi XAMPP/Laragon, lalu klik **Start** pada modul **Apache** dan **MySQL**.
-3. **Simpan Proyek:** Pindahkan folder `SI-DRIPP-main` ini ke dalam folder `C:\xampp\htdocs\` (jika pakai XAMPP).
-4. **Siapkan Database:**
-   - Buka browser dan ketik `http://localhost/phpmyadmin`.
-   - Buat database baru bernama `sidripp_db`.
-   - Import file `docs/sidripp_database.sql` ke dalam database tersebut.
-5. **Jalankan Aplikasi:** Buka tab baru di browser dan ketik `http://localhost/SI-DRIPP-main`.
 ---
+
+## Panduan Instalasi & Konfigurasi Lokal
+
+### Prasyarat
+- PHP 8.2+ dengan ekstensi `pgsql`, `pdo_pgsql`, `zip`, dan `gd` aktif (misalnya melalui **Laragon** atau **XAMPP**)
+- **PostgreSQL 14+** (lokal atau instance Supabase)
+- Web server **Apache** dengan `mod_rewrite` aktif
+
+### Langkah Menjalankan Aplikasi
+1. **Clone Repositori**
+   ```bash
+   git clone https://github.com/Pidddd/SI-DRIPP.git
+   cd SI-DRIPP
+   ```
+2. **Konfigurasi Environment Variables**
+   Salin file `.env.example` menjadi `.env`, lalu sesuaikan kredensial database dan API:
+   ```bash
+   cp .env.example .env
+   ```
+   Isi parameter utama pada `.env`:
+   - `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS` (kredensial PostgreSQL)
+   - `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME` *(opsional, untuk fitur OTP reset password)*
+   - `GSHEET_WEBAPP_URL`, `GSHEET_SECRET_TOKEN` *(opsional, untuk fitur ekspor langsung ke Google Sheets)*
+3. **Inisialisasi Database PostgreSQL**
+   - Buat database baru (misalnya `sidripp_db`) melalui pgAdmin, DBeaver, atau terminal `psql`.
+   - Jalankan skrip skema dari `docs/sidripp_database.sql`.
+4. **Jalankan Server Lokal**
+   - Letakkan folder proyek di direktori root server lokal (misalnya `C:\laragon\www\SI-DRIPP`) dan nyalakan service **Apache** serta **PostgreSQL**.
+   - Buka browser dan akses `http://localhost/SI-DRIPP`.
+
+---
+
+## Tim Pengembang
+
+**Kelompok 4 — Tim 404: Sleep Not Found**  
+Program Studi D-IV Teknik Informatika (Kelas TI-2B)  
+Jurusan Teknologi Informasi — Politeknik Negeri Malang  
+*Project Based Learning (PBL) Semester Gasal 2026/2027*
+
+| Nama Lengkap | NIM | Peran dalam Tim |
+| :--- | :---: | :--- |
+| **Ahmad Rafid Riqkullah** | `254107020078` | Project Manager & Database Engineer |
+| **I Gusti Agung Timothy P.A.P.** | `254107020157` | Front-End Developer & Documentation |
+| **Inas Asami El Murtadho** | `254107020165` | Front-End Developer & UI/UX Designer |
+| **Muhammad Toriq Januarsyah** | `254107020075` | Back-End Developer & Quality Assurance |
