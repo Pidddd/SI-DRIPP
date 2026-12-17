@@ -9,6 +9,10 @@
  * Paradigma: PHP Native Prosedural Murni (DILARANG OOP/Class/PDO), Zero Inline CSS.
  */
 
+require_once __DIR__ . '/../../config/bootstrap.php';
+require_once __DIR__ . '/../../config/auth_guard.php';
+cek_hak_akses(['super_admin', 'admin', 'staf_gudang']);
+
 $root       = '../../';
 $page_title = 'Laporan Barang Defect';
 $page_sub   = 'Pencatatan massal dan riwayat barang rusak, pecah, atau kedaluwarsa di gudang per batch · MKP Store';

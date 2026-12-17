@@ -61,42 +61,47 @@ if ($res_email && pg_num_rows($res_email) > 0) {
     exit();
 }
 
-// 3. Mode Update Akun Existing
+// 3. Wajib Verifikasi Password Otorisasi Super Admin (berlaku untuk Tambah Akun Baru maupun Update Akun)
+$admin_password = $_POST['admin_password'] ?? '';
+$active_uid     = !empty($_SESSION['user_id'])
+    ? (int)$_SESSION['user_id']
+    : (!empty($_SESSION['id_user']) ? (int)$_SESSION['id_user'] : 0);
+$err_base       = $id_user > 0 ? "../create.php?edit={$id_user}&error=" : "../create.php?error=";
+
+if (trim($admin_password) === '') {
+    $_SESSION['error'] = 'Otorisasi gagal: Password Super Admin wajib diisi.';
+    header("Location: {$err_base}admin_password_kosong");
+    exit();
+}
+
+$res_sa = pg_query_params(
+    $conn,
+    "SELECT id_user, password, role FROM users WHERE id_user = $1 LIMIT 1",
+    [$active_uid]
+);
+if (!$res_sa || pg_num_rows($res_sa) === 0) {
+    $_SESSION['error'] = 'Otorisasi gagal: Password Super Admin salah.';
+    header("Location: {$err_base}admin_password_salah");
+    exit();
+}
+
+$sa_row = pg_fetch_assoc($res_sa);
+if (normalisasi_role($sa_row['role']) !== 'super_admin') {
+    $_SESSION['error'] = 'Otorisasi gagal: Password Super Admin salah.';
+    header("Location: {$err_base}admin_password_salah");
+    exit();
+}
+
+$db_hash        = (string)$sa_row['password'];
+$password_valid = password_verify($admin_password, $db_hash);
+if (!$password_valid) {
+    $_SESSION['error'] = 'Otorisasi gagal: Password Super Admin salah.';
+    header("Location: {$err_base}admin_password_salah");
+    exit();
+}
+
+// 4. Mode Update Akun Existing
 if ($id_user > 0) {
-    $admin_password = $_POST['admin_password'] ?? '';
-    $active_uid     = isset($_SESSION['user_id'])
-        ? (int)$_SESSION['user_id']
-        : (isset($_SESSION['id_user']) ? (int)$_SESSION['id_user'] : 0);
-
-    if (trim($admin_password) === '') {
-        header("Location: ../create.php?edit={$id_user}&error=admin_password_kosong");
-        exit();
-    }
-
-    // Validasi kata sandi milik Super Admin yang sedang aktif login
-    $res_sa = pg_query_params(
-        $conn,
-        "SELECT id_user, password, role FROM users WHERE id_user = $1 LIMIT 1",
-        [$active_uid]
-    );
-    if (!$res_sa || pg_num_rows($res_sa) === 0) {
-        header("Location: ../create.php?edit={$id_user}&error=admin_password_salah");
-        exit();
-    }
-
-    $sa_row = pg_fetch_assoc($res_sa);
-    if (normalisasi_role($sa_row['role']) !== 'super_admin') {
-        header("Location: ../create.php?edit={$id_user}&error=admin_password_salah");
-        exit();
-    }
-
-    $db_hash        = (string)$sa_row['password'];
-    $password_valid = password_verify($admin_password, $db_hash) || ($admin_password === $db_hash);
-    if (!$password_valid) {
-        header("Location: ../create.php?edit={$id_user}&error=admin_password_salah");
-        exit();
-    }
-
     // Penjagaan agar Super Admin tidak dapat menurunkan peran (role) akunnya sendiri
     if ($active_uid > 0 && $id_user === $active_uid && $role !== 'super_admin') {
         header("Location: ../create.php?edit={$id_user}&error=turun_role_sendiri");
@@ -120,7 +125,7 @@ if ($id_user > 0) {
     exit();
 }
 
-// 4. Mode Insert Akun Baru
+// 5. Mode Insert Akun Baru (hanya dijalankan setelah verifikasi password Super Admin lolos)
 $password_hashed = password_hash($password_mentah, PASSWORD_DEFAULT);
 $query  = "INSERT INTO users (nama, jenis_kelamin, username, email, no_telp, password, role) VALUES ($1, $2, $3, $4, $5, $6, $7)";
 $result = pg_query_params($conn, $query, [$nama, $jenis_kelamin, $username, $email, $no_telp, $password_hashed, $role]);

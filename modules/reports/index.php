@@ -8,6 +8,10 @@
  *         serta proteksi Retensi Data Audit dengan PIN Otorisasi Owner.
  */
 
+require_once __DIR__ . '/../../config/bootstrap.php';
+require_once __DIR__ . '/../../config/auth_guard.php';
+cek_hak_akses(['super_admin']);
+
 $root       = '../../';
 $page_title = 'Rekap Laporan Penjualan';
 $page_sub   = 'Ringkasan finansial omzet, HPP, dan laba kotor penjualan HORECA · Khusus Super Admin';

@@ -4,6 +4,10 @@
  * File: modules/customers/index.php
  */
 
+require_once __DIR__ . '/../../config/bootstrap.php';
+require_once __DIR__ . '/../../config/auth_guard.php';
+cek_hak_akses(['super_admin', 'admin', 'kasir']);
+
 $root       = '../../';
 $page_title = 'Kelola Mitra';
 $page_sub   = 'Manajemen data mitra usaha, kafe, hotel, dan pelanggan HORECA · MKP Store';

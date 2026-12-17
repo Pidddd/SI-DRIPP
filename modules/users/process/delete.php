@@ -39,6 +39,26 @@ if ($active_uid > 0 && $hapus_id === $active_uid) {
     exit();
 }
 
+// 1b. Cek role user target di database PostgreSQL — tolak jika target adalah super_admin
+$res_target = pg_query_params(
+    $conn,
+    "SELECT id_user, nama, role FROM users WHERE id_user = $1 LIMIT 1",
+    [$hapus_id]
+);
+
+if (!$res_target || pg_num_rows($res_target) === 0) {
+    $_SESSION['error'] = 'Penghapusan ditolak: Akun pengguna target tidak ditemukan di database.';
+    header("Location: {$redirect_url}");
+    exit();
+}
+
+$target_row = pg_fetch_assoc($res_target);
+if (normalisasi_role($target_row['role']) === 'super_admin') {
+    $_SESSION['error'] = 'Penghapusan ditolak: Akun dengan peran Super Admin dilindungi dan tidak dapat dihapus.';
+    header("Location: {$redirect_url}");
+    exit();
+}
+
 if (trim($password_otorisasi) === '') {
     $_SESSION['error'] = 'Penghapusan dibatalkan: Kata sandi akun Super Admin wajib diisi.';
     header("Location: {$redirect_url}");

@@ -7,6 +7,10 @@
  * Revisi Poin 8: Prioritas urutan teratas & highlight merah menyala untuk tagihan overdue.
  */
 
+require_once __DIR__ . '/../../config/bootstrap.php';
+require_once __DIR__ . '/../../config/auth_guard.php';
+cek_hak_akses(['super_admin', 'admin']);
+
 $root       = '../../';
 $page_title = 'Manajemen Piutang';
 $page_sub   = 'Pengawasan Term of Payment (TOP) & penagihan tagihan kafe/resto · MKP Store';

@@ -10,6 +10,10 @@
  *   - Stepper [-] [stok_fisik[id_product]] [+] dan input Catatan Validasi per produk.
  */
 
+require_once __DIR__ . '/../../config/bootstrap.php';
+require_once __DIR__ . '/../../config/auth_guard.php';
+cek_hak_akses(['super_admin', 'admin', 'staf_gudang']);
+
 $root       = '../../';
 $page_title = 'Stock Opname Gudang';
 $page_sub   = 'Audit kesesuaian stok sistem terhadap perhitungan fisik rak gudang · MKP Store';
