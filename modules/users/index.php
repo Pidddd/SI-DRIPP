@@ -5,6 +5,10 @@
  * Fungsi: Menampilkan daftar akun personel dari Supabase PostgreSQL beserta aksi Edit & Hapus.
  */
 
+require_once __DIR__ . '/../../config/bootstrap.php';
+require_once __DIR__ . '/../../config/auth_guard.php';
+cek_hak_akses(['super_admin']);
+
 $root       = '../../';
 $page_title = 'Manajemen Akun Pengguna';
 $page_sub   = 'Pengaturan akun personel internal & pembagian hak akses (RBAC) · MKP Store';
@@ -122,6 +126,10 @@ $active_uid = isset($_SESSION['user_id'])
                   <?php if ((int)$u['id_user'] === $active_uid): ?>
                     <button type="button" class="btn btn-ghost btn-sm" disabled title="Akun Anda yang sedang aktif login tidak dapat dihapus">
                       <?= icon('lock', 14) ?> Akun Aktif
+                    </button>
+                  <?php elseif ($role_norm === 'super_admin'): ?>
+                    <button type="button" class="btn btn-ghost btn-sm" disabled title="Akun Super Admin dilindungi dan tidak dapat dihapus">
+                      <?= icon('shield', 14) ?> Dilindungi
                     </button>
                   <?php else: ?>
                     <button type="button" class="btn btn-danger-soft btn-sm" data-delete-user="<?= (int)$u['id_user'] ?>" data-delete-username="<?= e($u['username']) ?>" data-delete-nama="<?= e($u['nama']) ?>">

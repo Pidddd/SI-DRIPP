@@ -8,6 +8,10 @@
  *   - Penambahan input date expired_date untuk pencatatan kedatangan batch baru.
  */
 
+require_once __DIR__ . '/../../config/bootstrap.php';
+require_once __DIR__ . '/../../config/auth_guard.php';
+cek_hak_akses(['super_admin', 'admin', 'staf_gudang']);
+
 $root       = '../../';
 $page_title = 'Input Restock Barang Masuk (Batch Baru)';
 $page_sub   = 'Catat penambahan stok fisik dan batch kedatangan dari vendor ke database gudang · MKP Store';

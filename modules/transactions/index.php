@@ -15,6 +15,10 @@
  * Aturan Arsitektur: PHP Native Prosedural, pg_query_params, ZERO INLINE CSS.
  */
 
+require_once __DIR__ . '/../../config/bootstrap.php';
+require_once __DIR__ . '/../../config/auth_guard.php';
+cek_hak_akses(['super_admin', 'admin', 'kasir']);
+
 $root       = '../../';
 $page_title = 'Kasir (Point of Sale)';
 $page_sub   = 'Transaksi penjualan B2B/B2C HORECA · MKP Store Malang';

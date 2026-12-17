@@ -20,7 +20,7 @@ function gsheet_json_out($http_status, $payload) {
 }
 
 // 1. Validasi sesi login & otorisasi khusus Super Admin (mengembalikan JSON agar AJAX rapi)
-if (!isset($_SESSION['id_user']) || empty($_SESSION['id_user'])) {
+if ((empty($_SESSION['user_id']) && empty($_SESSION['id_user'])) || empty($_SESSION['role'])) {
     gsheet_json_out(401, [
         'status'  => 'error',
         'message' => 'Sesi login tidak aktif. Silakan login kembali sebagai Super Admin.',

@@ -5,6 +5,9 @@
  */
 
 require_once '../../../config/bootstrap.php';
+require_once '../../../config/auth_guard.php';
+
+cek_hak_akses(['super_admin', 'admin']);
 
 // 1. Tangani aksi Hapus via GET (?hapus_id=...)
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['hapus_id'])) {

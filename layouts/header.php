@@ -14,6 +14,7 @@
  */
 
 require_once __DIR__ . '/../config/bootstrap.php';
+require_once __DIR__ . '/../config/auth_guard.php';
 require_once __DIR__ . '/mock_data.php';
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -31,48 +32,42 @@ $allowed    = isset($allowed) ? $allowed : [];
 
 $roles = role_catalog();
 
-/* --- Sinkronisasi & Pemulihan Akun Asli dari Database --- */
+/* --- Sinkronisasi Data Akun Aktif dari Database (TANPA fallback auto-login) --- */
+$cek_uid = !empty($_SESSION['user_id'])
+  ? (int)$_SESSION['user_id']
+  : (!empty($_SESSION['id_user']) ? (int)$_SESSION['id_user'] : 0);
+
+if ($cek_uid <= 0 || empty($_SESSION['role'])) {
+  header('Location: ' . BASE_URL . 'modules/auth/login.php');
+  exit();
+}
+
 if (isset($conn) && $conn) {
-  // Jika session username kosong (misal akibat bug switch role lama atau sesi awal),
-  // pulihkan otomatis ke akun Super Admin dari tabel users
-  if (empty($_SESSION['username'])) {
-    $res_sa = pg_query($conn, "SELECT id_user, nama, username, role FROM users ORDER BY CASE WHEN LOWER(role) IN ('super_admin', 'super admin', 'owner') THEN 0 ELSE 1 END, id_user ASC LIMIT 1");
-    if ($res_sa && pg_num_rows($res_sa) > 0) {
-      $row_sa = pg_fetch_assoc($res_sa);
-      $_SESSION['id_user']       = (int)$row_sa['id_user'];
-      $_SESSION['user_id']       = (int)$row_sa['id_user'];
-      $_SESSION['nama']          = $row_sa['nama'];
-      $_SESSION['username']      = $row_sa['username'];
-      $_SESSION['role']          = normalisasi_role($row_sa['role']);
-      $_SESSION['original_role'] = $_SESSION['role'];
-    }
+  $res_uid = pg_query_params($conn, "SELECT id_user, nama, username, role FROM users WHERE id_user = $1 LIMIT 1", [$cek_uid]);
+  if ($res_uid && pg_num_rows($res_uid) > 0) {
+    $row_u = pg_fetch_assoc($res_uid);
+    $_SESSION['id_user']       = (int)$row_u['id_user'];
+    $_SESSION['user_id']       = (int)$row_u['id_user'];
+    $_SESSION['nama']          = $row_u['nama'];
+    $_SESSION['username']      = $row_u['username'];
+    $_SESSION['role']          = normalisasi_role($row_u['role']);
+    $_SESSION['original_role'] = $_SESSION['role'];
   } else {
-    // Jika user sudah login riil, pastikan id_user & role selalu merujuk ke data asli akunnya di DB
-    $cek_uid = isset($_SESSION['id_user']) ? (int)$_SESSION['id_user'] : 0;
-    $res_uid = pg_query_params($conn, "SELECT id_user, nama, username, role FROM users WHERE id_user = $1 LIMIT 1", [$cek_uid]);
-    if ($res_uid && pg_num_rows($res_uid) > 0) {
-      $row_u = pg_fetch_assoc($res_uid);
-      $_SESSION['id_user']       = (int)$row_u['id_user'];
-      $_SESSION['user_id']       = (int)$row_u['id_user'];
-      $_SESSION['nama']          = $row_u['nama'];
-      $_SESSION['username']      = $row_u['username'];
-      $_SESSION['role']          = normalisasi_role($row_u['role']);
-      $_SESSION['original_role'] = $_SESSION['role'];
-    }
+    // Jika akun tidak lagi ditemukan di database, paksa logout dan arahkan ke login
+    session_unset();
+    session_destroy();
+    header('Location: ' . BASE_URL . 'modules/auth/login.php');
+    exit();
   }
 }
 
-/* --- Default role bila belum ada session --- */
-if (isset($_SESSION['role'])) {
-  $_SESSION['role'] = normalisasi_role($_SESSION['role']);
-}
-if (!isset($_SESSION['role']) || !isset($roles[$_SESSION['role']])) {
-  $_SESSION['role']          = 'super_admin';
-  $_SESSION['original_role'] = 'super_admin';
-  $_SESSION['id_user']       = $roles['super_admin']['id'];
-  $_SESSION['user_id']       = $roles['super_admin']['id'];
-  $_SESSION['nama']          = $roles['super_admin']['nama'];
-  $_SESSION['username']      = $roles['super_admin']['username'];
+/* --- Validasi role aktif tanpa fallback ke super_admin --- */
+$_SESSION['role'] = normalisasi_role($_SESSION['role']);
+if (!isset($roles[$_SESSION['role']])) {
+  session_unset();
+  session_destroy();
+  header('Location: ' . BASE_URL . 'modules/auth/login.php');
+  exit();
 }
 if (!isset($_SESSION['original_role'])) {
   $_SESSION['original_role'] = $_SESSION['role'];

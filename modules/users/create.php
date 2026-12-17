@@ -10,6 +10,8 @@ $active = 'users';
 $allowed = ['super_admin'];
 
 require_once __DIR__ . '/../../config/bootstrap.php';
+require_once __DIR__ . '/../../config/auth_guard.php';
+cek_hak_akses(['super_admin']);
 
 $edit_id   = isset($_GET['edit']) ? (int)$_GET['edit'] : 0;
 $edit_user = null;
@@ -47,8 +49,8 @@ $is_editing_self = ($edit_user && $active_uid > 0 && (int)$edit_user['id_user'] 
         elseif ($_GET['error'] === 'username_terpakai') echo 'Username tersebut sudah digunakan oleh personel lain. Gunakan username berbeda.';
         elseif ($_GET['error'] === 'email_terpakai') echo 'Email tersebut sudah terdaftar pada akun lain. Gunakan alamat email berbeda.';
         elseif ($_GET['error'] === 'email_tidak_valid') echo 'Format alamat email yang dimasukkan tidak valid.';
-        elseif ($_GET['error'] === 'admin_password_kosong') echo 'Konfirmasi gagal: Kata sandi Super Admin wajib diisi untuk menyimpan perubahan.';
-        elseif ($_GET['error'] === 'admin_password_salah') echo 'Konfirmasi gagal: Kata sandi Super Admin salah.';
+        elseif ($_GET['error'] === 'admin_password_kosong') echo 'Otorisasi gagal: Password Super Admin wajib diisi untuk melanjutkan.';
+        elseif ($_GET['error'] === 'admin_password_salah') echo 'Otorisasi gagal: Password Super Admin salah.';
         elseif ($_GET['error'] === 'turun_role_sendiri') echo 'Perubahan ditolak: Anda tidak dapat menurunkan peran (role) akun Anda sendiri yang sedang aktif login.';
         else echo 'Gagal menyimpan data pengguna ke database.';
       ?>
@@ -65,7 +67,7 @@ $is_editing_self = ($edit_user && $active_uid > 0 && (int)$edit_user['id_user'] 
     <span class="badge role-super_admin"><i class="dot"></i>Otorisasi Owner</span>
   </div>
 
-  <form action="<?= BASE_URL ?>modules/users/process/create.php" method="POST">
+  <form action="<?= BASE_URL ?>modules/users/process/create.php" method="POST" autocomplete="off">
     <?php if ($edit_user): ?>
       <input type="hidden" name="id_user" value="<?= (int)$edit_user['id_user'] ?>">
     <?php endif; ?>
@@ -78,7 +80,7 @@ $is_editing_self = ($edit_user && $active_uid > 0 && (int)$edit_user['id_user'] 
     <div class="form-row">
       <div class="field">
         <label for="username">Username Login</label>
-        <input type="text" id="username" name="username" class="input mono" maxlength="50" value="<?= e($edit_user['username'] ?? '') ?>" placeholder="Contoh: rina.admin" required>
+        <input type="text" id="username" name="username" class="input mono" maxlength="50" value="<?= e($edit_user['username'] ?? '') ?>" placeholder="Contoh: rina.admin" autocomplete="off" required>
       </div>
 
       <div class="field">
@@ -125,19 +127,17 @@ $is_editing_self = ($edit_user && $active_uid > 0 && (int)$edit_user['id_user'] 
 
       <div class="field">
         <label for="password">Password <?= $edit_user ? '(Kosongkan jika tidak diubah)' : 'Baru' ?></label>
-        <input type="password" id="password" name="password" class="input" placeholder="<?= $edit_user ? 'Biarkan kosong bila tetap' : 'Minimal 6 karakter' ?>" <?= $edit_user ? '' : 'required' ?>>
+        <input type="password" id="password" name="password" class="input" placeholder="<?= $edit_user ? 'Biarkan kosong bila tetap' : 'Minimal 6 karakter' ?>" autocomplete="new-password" <?= $edit_user ? '' : 'required' ?>>
       </div>
     </div>
 
-    <?php if ($edit_user): ?>
-      <div class="vendor-box-card mb-4">
-        <div class="field field-tight">
-          <label for="admin_password">Kata Sandi Super Admin (Otorisasi) *</label>
-          <input type="password" id="admin_password" name="admin_password" class="input" placeholder="Masukkan kata sandi akun Super Admin Anda..." autocomplete="current-password" required>
-          <small class="field-hint">Perubahan data atau peran akun memerlukan konfirmasi kata sandi Super Admin yang sedang aktif login.</small>
-        </div>
+    <div class="vendor-box-card mb-4">
+      <div class="field field-tight">
+        <label for="admin_password">Password Otorisasi Super Admin *</label>
+        <input type="password" id="admin_password" name="admin_password" class="input" placeholder="Masukkan kata sandi akun Super Admin Anda..." autocomplete="new-password" required>
+        <small class="field-hint"><?= $edit_user ? 'Perubahan data atau peran akun memerlukan verifikasi kata sandi Super Admin yang sedang aktif login.' : 'Pendaftaran akun pengguna baru memerlukan verifikasi kata sandi Super Admin yang sedang aktif login.' ?></small>
       </div>
-    <?php endif; ?>
+    </div>
 
     <div class="form-actions">
       <button type="submit" class="btn btn-primary">

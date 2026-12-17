@@ -14,6 +14,10 @@
  *   - WAJIB ZERO INLINE CSS (Semua styling diatur via assets/css/style.css)
  */
 
+require_once __DIR__ . '/../../config/bootstrap.php';
+require_once __DIR__ . '/../../config/auth_guard.php';
+cek_hak_akses(['super_admin', 'admin', 'kasir']);
+
 $root       = '../../';
 $page_title = 'Cetak Nota Transaksi';
 $page_sub   = 'Bukti pembayaran resmi CV. Mitra Kembar Pradipta (MKP Store Malang)';

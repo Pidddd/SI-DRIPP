@@ -10,7 +10,7 @@
  */
 
 require_once 'config/bootstrap.php';
-if (!isset($_SESSION['id_user'])) {
+if ((empty($_SESSION['user_id']) && empty($_SESSION['id_user'])) || empty($_SESSION['role'])) {
     header("Location: " . BASE_URL . "modules/auth/login.php");
 } else {
     header("Location: " . BASE_URL . "modules/dashboard/index.php");
