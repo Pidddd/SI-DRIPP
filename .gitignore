@@ -28,3 +28,9 @@ docs/ToDo_Sprint_Minggu11_12.csv
 docs/*.csv
 docs/presentasi_basis_data_lanjut.sql
 docs/PETA_KONSEP_DATABASE.md
+
+# Automated E2E Testing (Playwright / Node.js) — jangan ikut commit produksi
+tests-e2e/
+node_modules/
+playwright-report/
+test-results/
